@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atendimento ao Cliente - PontoComPra</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://kit.fontawesome.com/f1678f6986.js" crossorigin="anonymous"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <style>
+        .atendimento-container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 20px;
+            min-height: 60vh;
+        }
+
+        .atendimento-titulo {
+            font-size: 32px;
+            color: #333;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .atendimento-subtitulo {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 16px;
+        }
+
+        .canais-atendimento {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+
+        .canal-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .canal-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .canal-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 32px;
+            color: white;
+        }
+
+        .canal-card.whatsapp .canal-icon {
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+        }
+
+        .canal-card.email .canal-icon {
+            background: linear-gradient(135deg, #EA4335 0%, #C5221F 100%);
+        }
+
+        .canal-card.telefone .canal-icon {
+            background: linear-gradient(135deg, #4285F4 0%, #1967D2 100%);
+        }
+
+        .canal-titulo {
+            font-size: 20px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .canal-descricao {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .canal-disponibilidade {
+            margin-top: 15px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            font-size: 13px;
+            color: #28a745;
+            font-weight: 600;
+        }
+
+        .faq-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .faq-titulo {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid #eee;
+            padding: 20px 0;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-pergunta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 700;
+            color: #333;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+
+        .faq-pergunta:hover {
+            color: #667eea;
+        }
+
+        .faq-pergunta i {
+            transition: transform 0.3s;
+            color: #667eea;
+        }
+
+        .faq-pergunta.active i {
+            transform: rotate(180deg);
+        }
+
+        .faq-resposta {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            color: #666;
+            line-height: 1.8;
+            padding-top: 0;
+        }
+
+        .faq-resposta.active {
+            max-height: 500px;
+            padding-top: 15px;
+        }
+
+        .formulario-contato {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .formulario-titulo {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .formulario-subtitulo {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+            box-sizing: border-box;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .btn-enviar {
+            width: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn-enviar:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .mensagens-anteriores {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 40px;
+        }
+
+        .mensagens-titulo {
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .mensagem-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 4px solid #667eea;
+        }
+
+        .mensagem-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .mensagem-assunto {
+            font-weight: 700;
+            color: #333;
+        }
+
+        .mensagem-data {
+            color: #999;
+            font-size: 13px;
+        }
+
+        .mensagem-status {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .status-aberto {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-respondido {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-fechado {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .sem-mensagens {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+
+        .sem-mensagens i {
+            font-size: 60px;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+
+        @media (max-width: 768px) {
+            .canais-atendimento {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <script>
+        const emailURL = new URLSearchParams(window.location.search).get("email");
+
+        async function carregarClientesJSON() {
+            const res = await fetch("PontoComPra.json");
+            const data = await res.json();
+            return {
+                perfis: data[1],
+                clientes: data[2]
+            };
+        }
+
+        async function buscarUsuario(email) {
+            const { perfis, clientes } = await carregarClientesJSON();
+            const clientesLS = JSON.parse(localStorage.getItem("clientesCadastrados")) || [];
+
+            // junta clientes do JSON + localStorage
+            const todos = [
+                ...clientes,
+                ...clientesLS.map(c => ({
+                    nome: c.nome,
+                    email: c.email,
+                    CPF: c.cpf,
+                    senha: c.senha,
+                    endereco: c.endereco,
+                    cod_perfil: 6
+                }))
+            ];
+
+            const usuario = todos.find(u => u.email === email);
+            return { usuario, perfis };
+        }
+
+        (async () => {
+            const { usuario, perfis } = await buscarUsuario(emailURL);
+
+            if (!usuario) {
+                window.location.href = "index.html";
+                return;
+            }
+
+            // Define o usuário globalmente
+            window.usuarioLogado = usuario;
+
+            // Atualiza interface quando DOM estiver pronto
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', atualizarInterface);
+            } else {
+                atualizarInterface();
+            }
+
+            function atualizarInterface() {
+                const perfil = perfis.find(p => p.cod_perfil === usuario.cod_perfil);
+                document.getElementById("nomeus").textContent = usuario.nome;
+                document.getElementById("perf").textContent = perfil ? perfil.descricao : "Cliente";
+                document.getElementById("ender").textContent = "Endereço: " + usuario.endereco;
+                document.getElementById("logoHomeLink").href = `home.html?email=${encodeURIComponent(usuario.email)}`;
+            }
+        })();
+    </script>
+
+    <div id="nav">
+        <div id="sup">
+            <!-- LOGO: agora linka para home.html mantendo parâmetro email -->
+            <a id="logoHomeLink"><img src="img/logo1.png" alt="Logo"></a>
+
+            <div id="overlay"></div>
+
+            <!-- MENU LATERAL -->
+            <aside id="sideMenu">
+                <div class="perfil">
+                    <div class="foto">
+                        <svg viewBox="0 0 24 24">
+                            <path fill="#777"
+                                d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v1.2h19.2v-1.2c0-3.2-6.4-4.8-9.6-4.8z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 id="nomeus"></h3>
+                        <span id='perf' class="cargo"></span>
+                    </div>
+                </div>
+
+                <div class="secao">
+                    <p class="titulo">Local de Entrega</p>
+                    <p class="desc" id="ender">Cep: 00000-000</p>
+                </div>
+
+                <div class="secao">
+                    <p class="titulo">Método de Pagamento</p>
+                    <p class="desc">Cartão Virtual</p>
+                </div>
+
+                <div class="secao">
+                    <p class="titulo">Pedidos em andamento</p>
+
+                    <div class="item" onclick="verPedidos('todos')">
+                        <i class="fa-solid fa-list"></i> Todos os Pedidos
+                    </div>
+                    <div class="item" onclick="verPedidos('aguardando')">
+                        <i class="fa-solid fa-clock"></i> Aguardando Pagamento
+                    </div>
+                    <div class="item" onclick="verPedidos('caminho')">
+                        <i class="fa-solid fa-truck"></i> A caminho
+                    </div>
+                    <div class="item" onclick="verPedidos('finalizado')">
+                        <i class="fa-solid fa-check-circle"></i> Finalizados
+                    </div>
+                    <div class="item" onclick="verPedidos('reembolso')">
+                        <i class="fa-solid fa-undo"></i> Reembolso
+                    </div>
+                </div>
+
+                <div class="secao">
+                    <div class="item">Configurações do Perfil</div>
+                    <div class="item">Sair</div>
+                </div>
+            </aside>
+
+            <div id="perfilEditor">
+                <h2>Editar Perfil</h2>
+
+                <label>Nome:</label>
+                <input id="editNome" type="text">
+
+                <label>Email:</label>
+                <input id="editEmail" type="email">
+
+                <label>CPF:</label>
+                <input id="editCPF" type="text">
+
+                <label>Senha:</label>
+                <input id="editSenha" type="password">
+
+                <label>Endereço:</label>
+                <input id="editEnd" type="text">
+
+                <button onclick="salvarPerfil()">Salvar Alterações</button>
+                <button onclick="fecharEditor()">Fechar</button>
+            </div>
+
+            <script>
+                // Aguarda o DOM carregar completamente
+                document.addEventListener('DOMContentLoaded', function () {
+                    const sideMenu = document.getElementById("sideMenu");
+                    const overlay = document.getElementById("overlay");
+                    const menuBtn = document.getElementById("menu");
+
+                    if (menuBtn && sideMenu && overlay) {
+                        menuBtn.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            sideMenu.style.left = "0px";
+                            overlay.style.display = "block";
+                        });
+
+                        overlay.addEventListener("click", () => {
+                            sideMenu.style.left = "-300px";
+                            overlay.style.display = "none";
+                        });
+                    }
+                });
+                document.addEventListener("DOMContentLoaded", () => {
+                    document.getElementById("nomeus").textContent = usuarioLogado.nome;
+                    document.getElementById("perf").textContent = usuarioLogado.perfil ?? "Cliente";
+                    document.getElementById("ender").textContent = "Endereço: " + usuarioLogado.endereco;
+
+                    // Link da logo
+                    document.getElementById("logoHomeLink").href =
+                        `home.html?email=${encodeURIComponent(usuarioLogado.email)}`;
+                });
+            </script>
+
+            <script>
+                // Aguarda DOM carregar para configurar editor de perfil
+                document.addEventListener('DOMContentLoaded', function () {
+                    // Configura botão de editar perfil após um pequeno delay
+                    setTimeout(() => {
+                        const itensMenu = document.querySelectorAll("#sideMenu .item");
+                        const editarBtn = Array.from(itensMenu).find(i => i.textContent.includes("Configurações"));
+                        const sairBtn = Array.from(itensMenu).find(i => i.textContent.includes("Sair"));
+
+
+                        if (editarBtn) {
+                            editarBtn.onclick = function () {
+                                const u = window.usuarioLogado;
+                                if (u) {
+                                    document.getElementById("editNome").value = u.nome;
+                                    document.getElementById("editEmail").value = u.email;
+                                    document.getElementById("editCPF").value = u.CPF;
+                                    document.getElementById("editSenha").value = u.senha;
+                                    document.getElementById("editEnd").value = u.endereco;
+
+                                    document.getElementById("perfilEditor").style.display = "block";
+                                    document.getElementById("overlay").style.display = "block";
+                                }
+                            };
+                        }
+
+                        if (sairBtn) {
+                            sairBtn.onclick = function () {
+                                if (confirm("Tem certeza que deseja sair?")) {
+                                    window.location.href = "index.html";
+                                }
+                            };
+                        }
+                    }, 500);
+                });
+
+                /* ---------- FECHAR ---------- */
+                function fecharEditor() {
+                    const sideMenu = document.getElementById("sideMenu");
+                    const overlay = document.getElementById("overlay");
+
+                    document.getElementById("perfilEditor").style.display = "none";
+
+                    // Se o menu lateral estiver aberto (left = "0px"), mantém o overlay
+                    if (sideMenu.style.left === "0px") {
+                        overlay.style.display = "block"; // ✅ Mantém para poder fechar o menu
+                    } else {
+                        overlay.style.display = "none";
+                    }
+                }
+                /* ---------- SALVAR PERFIL ---------- */
+                async function salvarPerfil() {
+                    const u = window.usuarioLogado;
+                    if (!u) return;
+
+                    // Pega valores dos campos
+                    const novoNome = document.getElementById("editNome").value.trim();
+                    const novoEmail = document.getElementById("editEmail").value.trim();
+                    const novoCPF = document.getElementById("editCPF").value.trim();
+                    const novaSenha = document.getElementById("editSenha").value.trim();
+                    const novoEnd = document.getElementById("editEnd").value.trim();
+
+                    // Validações básicas
+                    if (!novoNome || !novoEmail || !novoCPF || !novaSenha || !novoEnd) {
+                        alert("Por favor, preencha todos os campos!");
+                        return;
+                    }
+
+                    // Atualiza objeto do usuário
+                    u.nome = novoNome;
+                    u.email = novoEmail;
+                    u.CPF = novoCPF;
+                    u.senha = novaSenha;
+                    u.endereco = novoEnd;
+
+                    // Atualiza localStorage se for usuário cadastrado localmente
+                    const clientesLS = JSON.parse(localStorage.getItem("clientesCadastrados")) || [];
+                    const index = clientesLS.findIndex(c => c.email === u.email);
+
+                    if (index !== -1) {
+                        clientesLS[index] = {
+                            nome: u.nome,
+                            email: u.email,
+                            cpf: u.CPF,
+                            senha: u.senha,
+                            endereco: u.endereco
+                        };
+                        localStorage.setItem("clientesCadastrados", JSON.stringify(clientesLS));
+                    }
+
+                    // Atualiza interface
+                    document.getElementById("nomeus").textContent = u.nome;
+                    document.getElementById("ender").textContent = "Endereço: " + u.endereco;
+
+                    alert("Perfil atualizado com sucesso!");
+                    fecharEditor();
+
+                    // Atualiza URL se email mudou
+                    if (novoEmail !== new URLSearchParams(window.location.search).get("email")) {
+                        window.location.search = "?email=" + encodeURIComponent(novoEmail);
+                    }
+                }
+            </script>
+            <div id="search">
+                <input id="busca" class="barra" type="text" placeholder="Busque na PontoComPra">
+                <a id="btnBuscar"><i id="lupa" class="fa-solid fa-magnifying-glass"></i></a>
+
+                <div id="suggestions"></div>
+            </div>
+            <script>
+                let produtosBusca = [];
+
+                // Remove acentos + deixa minúsculo
+                function normalizar(str) {
+                    return str.normalize("NFD")
+                        .replace(/[̀-ͯ]/g, "")
+                        .toLowerCase();
+                }
+
+                // carregar produtos
+                fetch("PontoComPra.json")
+                    .then(r => r.json())
+                    .then(data => produtosBusca = data[4]);
+
+                const input = document.getElementById("busca");
+                const sugestoes = document.getElementById("suggestions");
+                const btnBuscar = document.getElementById("btnBuscar");
+
+                input.addEventListener("input", () => {
+                    const texto = normalizar(input.value.trim());
+
+                    if (texto.length === 0) {
+                        sugestoes.style.display = "none";
+                        return;
+                    }
+
+                    const filtrados = produtosBusca.filter(p =>
+                        normalizar(p.nome).includes(texto)
+                    ).slice(0, 8);
+
+                    if (filtrados.length === 0) {
+                        sugestoes.innerHTML = `<div class='suggestion-item'>
+        <span class="suggestion-name">Nenhum produto encontrado</span>
+    </div>`;
+                        sugestoes.style.display = "block";
+                        return;
+                    }
+
+                    sugestoes.innerHTML = filtrados.map(p => {
+                        const preco = p.promocao ? (p.preco - p.promocao) : p.preco;
+                        return `
+        <div class="suggestion-item" data-nome="${p.nome}">
+            <img class="suggestion-img" src="${p.link}">
+            <div>
+                <div class="suggestion-name">${p.nome}</div>
+                <div class="suggestion-price">R$ ${preco.toFixed(2)}</div>
+            </div>
+        </div>
+    `;
+                    }).join("");
+
+                    sugestoes.style.display = "block";
+                });
+
+                // clique em sugestão
+                sugestoes.addEventListener("click", (e) => {
+                    const item = e.target.closest(".suggestion-item");
+                    if (!item) return;
+
+                    const termo = item.dataset.nome;
+                    const email = new URLSearchParams(window.location.search).get("email");
+                    window.location.href = `produtos.html?busca=${encodeURIComponent(termo)}&email=${encodeURIComponent(email)}`;
+                });
+
+                // enter → buscar
+                input.addEventListener("keydown", (e) => {
+                    if (e.key === "Enter") buscarAgora();
+                });
+
+                btnBuscar.addEventListener("click", buscarAgora);
+
+                function buscarAgora() {
+                    const termo = input.value.trim();
+                    if (termo.length > 0) {
+                        const email = new URLSearchParams(window.location.search).get("email");
+                        window.location.href = `produtos.html?busca=${encodeURIComponent(termo)}&email=${encodeURIComponent(email)}`;
+                    }
+                }
+            </script>
+        </div>
+        <div id="inf">
+            <ul>
+                <li><i id='menu' class="fa-solid fa-bars"></i><a href='#' id="linkMenu">Menu</a></li>
+                <li><a id="linkPromocoes" href="#">Promoções</a></li>
+                <li><a id="linkImperdiveis" href="#">Imperdíveis</a></li>
+                <li><a id="linkCupons" href="#">Cupons</a></li>
+                <li><a id="linkAtendimento" href="#">Atendimento ao Cliente</a></li>
+                <li><a id="linkAdmin">Admin</a></li>
+                <li style="float: right;">
+                    <a id="linkCarrinho">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <script>
+            // Configurar links de navegação com email do usuário
+            const email = new URLSearchParams(window.location.search).get("email");
+            const emailParam = email ? `email=${encodeURIComponent(email)}` : '';
+
+            // Link do carrinho
+            document.getElementById("linkCarrinho").href = `comprascarrinho.html?${emailParam}`;
+
+            // Link do menu (volta para home)
+            document.getElementById("linkMenu").href = `home.html?${emailParam}`;
+
+            // Link de Promoções
+            document.getElementById("linkPromocoes").href = `produtos.html?filtro=promocoes&${emailParam}`;
+
+            // Link de Imperdíveis
+            document.getElementById("linkImperdiveis").href = `produtos.html?filtro=imperdiveis&${emailParam}`;
+
+            // ✅ NOVOS LINKS - ADICIONE ESTAS LINHAS:
+            document.getElementById("linkCupons").href = `cupons.html?${emailParam}`;
+            document.getElementById("linkAtendimento").href = `atendimento.html?${emailParam}`;
+
+            // Link do Admin
+            const linkAdmin = document.getElementById("linkAdmin");
+            if (linkAdmin) {
+                linkAdmin.href = `admin.html?${emailParam}`;
+            }
+        </script>
+    </div>
+
+    <div class="atendimento-container">
+        <h1 class="atendimento-titulo">💬 Atendimento ao Cliente</h1>
+        <p class="atendimento-subtitulo">Estamos aqui para ajudar você! Escolha o canal de atendimento de sua
+            preferência</p>
+
+        <div class="canais-atendimento">
+            <div class="canal-card whatsapp" onclick="abrirWhatsApp()">
+                <div class="canal-icon">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </div>
+                <div class="canal-titulo">WhatsApp</div>
+                <div class="canal-descricao">
+                    Atendimento rápido e direto pelo WhatsApp
+                </div>
+                <div class="canal-disponibilidade">
+                    <i class="fa-solid fa-clock"></i> Seg a Sex: 8h às 18h
+                </div>
+            </div>
+
+            <div class="canal-card email" onclick="scrollToForm()">
+                <div class="canal-icon">
+                    <i class="fa-solid fa-envelope"></i>
+                </div>
+                <div class="canal-titulo">E-mail</div>
+                <div class="canal-descricao">
+                    Envie sua mensagem e responderemos em até 24h
+                </div>
+                <div class="canal-disponibilidade">
+                    <i class="fa-solid fa-clock"></i> Resposta em até 24h
+                </div>
+            </div>
+
+            <div class="canal-card telefone" onclick="ligarTelefone()">
+                <div class="canal-icon">
+                    <i class="fa-solid fa-phone"></i>
+                </div>
+                <div class="canal-titulo">Telefone</div>
+                <div class="canal-descricao">
+                    Fale diretamente com nosso time
+                </div>
+                <div class="canal-disponibilidade">
+                    <i class="fa-solid fa-phone"></i> 0800 123 4567
+                </div>
+            </div>
+
+            <div class="canal-card" onclick="abrirChat()">
+                <div class="canal-icon">
+                    <i class="fa-solid fa-comments"></i>
+                </div>
+                <div class="canal-titulo">Chat Online</div>
+                <div class="canal-descricao">
+                    Converse em tempo real com nossos atendentes
+                </div>
+                <div class="canal-disponibilidade">
+                    <i class="fa-solid fa-circle" style="color: #28a745; font-size: 8px;"></i> Online agora
+                </div>
+            </div>
+        </div>
+
+        <div class="faq-section">
+            <h2 class="faq-titulo">❓ Perguntas Frequentes</h2>
+
+            <div class="faq-item">
+                <div class="faq-pergunta" onclick="toggleFAQ(this)">
+                    Como faço para rastrear meu pedido?
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+                <div class="faq-resposta">
+                    Você pode rastrear seu pedido acessando "Meus Pedidos" no menu lateral. Lá você encontrará o número
+                    de rastreamento e poderá acompanhar o status da entrega em tempo real.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-pergunta" onclick="toggleFAQ(this)">
+                    Qual o prazo de entrega?
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+                <div class="faq-resposta">
+                    O prazo de entrega varia de acordo com sua região. Geralmente, entregas dentro da mesma cidade levam
+                    de 2 a 5 dias úteis. Para outras regiões, o prazo pode ser de 5 a 15 dias úteis. Você pode verificar
+                    o prazo exato durante a finalização da compra.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-pergunta" onclick="toggleFAQ(this)">
+                    Como aplicar um cupom de desconto?
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+                <div class="faq-resposta">
+                    Durante o checkout, você encontrará um campo "Cupom de Desconto". Digite o código do cupom e clique
+                    em "Aplicar". O desconto será automaticamente calculado no valor total.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-pergunta" onclick="toggleFAQ(this)">
+                    Posso trocar ou devolver um produto?
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+                <div class="faq-resposta">
+                    Sim! Você tem até 7 dias após o recebimento para solicitar a troca ou devolução do produto, conforme
+                    o Código de Defesa do Consumidor. O produto deve estar em perfeitas condições, na embalagem
+                    original. Entre em contato conosco para iniciar o processo.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-pergunta" onclick="toggleFAQ(this)">
+                    Quais formas de pagamento são aceitas?
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+                <div class="faq-resposta">
+                    Aceitamos cartão de crédito (Visa, Mastercard, Elo, American Express), cartão de débito, PIX e
+                    boleto bancário. Também oferecemos parcelamento em até 12x sem juros no cartão de crédito para
+                    compras acima de R$ 100.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-pergunta" onclick="toggleFAQ(this)">
+                    Como alterar meus dados cadastrais?
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+                <div class="faq-resposta">
+                    Acesse o menu lateral, clique em "Configurações do Perfil" e edite suas informações. Não esqueça de
+                    clicar em "Salvar Alterações" para confirmar as modificações.
+                </div>
+            </div>
+        </div>
+
+        <div class="formulario-contato" id="formularioContato">
+            <h2 class="formulario-titulo">✉️ Envie sua Mensagem</h2>
+            <p class="formulario-subtitulo">Preencha o formulário abaixo e entraremos em contato em breve</p>
+
+            <form onsubmit="enviarMensagem(event)">
+                <div class="form-group">
+                    <label for="nome">Nome Completo *</label>
+                    <input type="text" id="nome" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">E-mail *</label>
+                    <input type="email" id="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="telefone">Telefone</label>
+                    <input type="tel" id="telefone" placeholder="(00) 00000-0000">
+                </div>
+
+                <div class="form-group">
+                    <label for="assunto">Assunto *</label>
+                    <select id="assunto" required>
+                        <option value="">Selecione um assunto</option>
+                        <option value="pedido">Dúvidas sobre pedido</option>
+                        <option value="produto">Informações sobre produto</option>
+                        <option value="entrega">Problemas com entrega</option>
+                        <option value="troca">Troca ou devolução</option>
+                        <option value="pagamento">Dúvidas sobre pagamento</option>
+                        <option value="cupom">Cupons de desconto</option>
+                        <option value="outro">Outros assuntos</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="mensagem">Mensagem *</label>
+                    <textarea id="mensagem" required placeholder="Descreva sua dúvida ou solicitação..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-enviar">
+                    <i class="fa-solid fa-paper-plane"></i> Enviar Mensagem
+                </button>
+            </form>
+        </div>
+
+        <div class="mensagens-anteriores">
+            <h2 class="mensagens-titulo">📨 Suas Mensagens Anteriores</h2>
+            <div id="listaMensagens"></div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-col">
+                <h3>PontoComPra</h3>
+                <p>A melhor experiência de compras online.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Institucional</h4>
+                <a href="#">Sobre nós</a>
+                <a href="#">Políticas de privacidade</a>
+                <a href="#">Termos de uso</a>
+            </div>
+
+            <div class="footer-col">
+                <h4>Suporte</h4>
+                <a href="#">Central de ajuda</a>
+                <a href="#">Pedidos</a>
+                <a href="#">Trocas & devoluções</a>
+                <a href="#">Fale conosco</a>
+            </div>
+
+            <div class="footer-col">
+                <h4>Redes Sociais</h4>
+                <div class="social">
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-base">
+            © 2025 PontoComPra – Todos os Direitos Reservados.
+        </div>
+    </footer>
+
+    <script>
+        function toggleFAQ(element) {
+            const resposta = element.nextElementSibling;
+            const isActive = resposta.classList.contains('active');
+
+            // Fechar todas as respostas
+            document.querySelectorAll('.faq-resposta').forEach(r => r.classList.remove('active'));
+            document.querySelectorAll('.faq-pergunta').forEach(p => p.classList.remove('active'));
+
+            // Abrir a clicada se não estava ativa
+            if (!isActive) {
+                resposta.classList.add('active');
+                element.classList.add('active');
+            }
+        }
+
+        function scrollToForm() {
+            document.getElementById('formularioContato').scrollIntoView({
+                behavior: 'smooth',
+                block: 'center'
+            });
+        }
+
+        function abrirWhatsApp() {
+            const mensagem = encodeURIComponent('Olá! Gostaria de falar com o suporte da PontoComPra.');
+            window.open(`https://wa.me/5534999999999?text=${mensagem}`, '_blank');
+        }
+
+        function ligarTelefone() {
+            alert('📞 Ligue para: 0800 123 4567\n\nHorário de atendimento:\nSegunda a Sexta: 8h às 18h');
+        }
+
+        function abrirChat() {
+            alert('💬 Chat Online\n\nEm breve! Nosso chat ao vivo estará disponível em instantes.\n\nEnquanto isso, você pode nos contatar por WhatsApp ou enviar uma mensagem pelo formulário.');
+        }
+
+        function enviarMensagem(event) {
+            event.preventDefault();
+
+            const nome = document.getElementById('nome').value;
+            const email = document.getElementById('email').value;
+            const telefone = document.getElementById('telefone').value;
+            const assunto = document.getElementById('assunto').value;
+            const mensagem = document.getElementById('mensagem').value;
+
+            // Criar objeto da mensagem
+            const novaMensagem = {
+                id: Date.now(),
+                emailCliente: emailURL,
+                nome: nome,
+                email: email,
+                telefone: telefone,
+                assunto: assunto,
+                mensagem: mensagem,
+                data: new Date().toLocaleDateString('pt-BR'),
+                status: 'aberto' // aberto, respondido, fechado
+            };
+
+            // Salvar no localStorage
+            const mensagens = JSON.parse(localStorage.getItem('mensagensAtendimento')) || [];
+            mensagens.push(novaMensagem);
+            localStorage.setItem('mensagensAtendimento', JSON.stringify(mensagens));
+
+            // Limpar formulário
+            document.getElementById('nome').value = '';
+            document.getElementById('email').value = '';
+            document.getElementById('telefone').value = '';
+            document.getElementById('assunto').value = '';
+            document.getElementById('mensagem').value = '';
+
+            alert('✅ Mensagem enviada com sucesso!\n\nRetornaremos seu contato em até 24 horas.');
+
+            // Recarregar mensagens
+            carregarMensagens();
+        }
+
+        function carregarMensagens() {
+            const mensagens = JSON.parse(localStorage.getItem('mensagensAtendimento')) || [];
+            const mensagensUsuario = mensagens.filter(m => m.emailCliente === emailURL);
+
+            const container = document.getElementById('listaMensagens');
+
+            if (mensagensUsuario.length === 0) {
+                container.innerHTML = `
+                    <div class="sem-mensagens">
+                        <i class="fa-solid fa-inbox"></i>
+                        <p>Você ainda não enviou nenhuma mensagem</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = mensagensUsuario.reverse().map(msg => {
+                const statusClass = `status-${msg.status}`;
+                const statusTexto = {
+                    'aberto': 'Em Análise',
+                    'respondido': 'Respondido',
+                    'fechado': 'Fechado'
+                }[msg.status];
+
+                const assuntoTexto = {
+                    'pedido': 'Dúvidas sobre pedido',
+                    'produto': 'Informações sobre produto',
+                    'entrega': 'Problemas com entrega',
+                    'troca': 'Troca ou devolução',
+                    'pagamento': 'Dúvidas sobre pagamento',
+                    'cupom': 'Cupons de desconto',
+                    'outro': 'Outros assuntos'
+                }[msg.assunto];
+
+                return `
+                    <div class="mensagem-card">
+                        <div class="mensagem-header">
+                            <div class="mensagem-assunto">
+                                <i class="fa-solid fa-tag"></i> ${assuntoTexto}
+                            </div>
+                            <div class="mensagem-data">${msg.data}</div>
+                        </div>
+                        <p style="color: #666; margin: 10px 0;">${msg.mensagem}</p>
+                        <span class="mensagem-status ${statusClass}">${statusTexto}</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Carregar mensagens ao abrir a página
+        document.addEventListener('DOMContentLoaded', function () {
+            carregarMensagens();
+
+            // Preencher email automaticamente
+            document.getElementById('email').value = emailURL;
+            document.getElementById('nome').value = usuarioLogado.nome;
+        });
+
+        function verPedidos(status) {
+            const email = new URLSearchParams(window.location.search).get("email");
+            if (status === 'todos') {
+                window.location.href = `pedidos.html?email=${encodeURIComponent(email)}`;
+            } else {
+                window.location.href = `pedidos.html?email=${encodeURIComponent(email)}&status=${status}`;
+            }
+        }
+    </script>
+</body>
+
+</html>

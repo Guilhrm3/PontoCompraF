@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ponto.com.pra - Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', Arial, sans-serif;
+        }
+
+        body {
+            background: #f8f8f8;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background: #fff;
+            padding: 15px 30px;
+            display: flex;
+            align-items: center;
+            border-bottom: 2px solid #eee;
+        }
+
+        header img {
+            height: 55px;
+            width: 200px;
+            margin-right: 3px;
+        }
+
+        .main-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            background: radial-gradient(#e03b18, #e13b19, #df3915, #fb901d);
+            color: white;
+            padding: 40px 5%;
+            gap: 40px;
+            padding-top: 5%;
+        }
+
+        .login-box {
+            background: #fff;
+            color: #111;
+            border-radius: 18px;
+            padding: 28px;
+            width: 440px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+        }
+
+        .login-box h2 {
+            text-align: center;
+            margin-bottom: 18px;
+            color: #e63e1f;
+            font-size: 24px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #333;
+            font-size: 13px;
+        }
+
+        .login-box input {
+            width: 100%;
+            padding: 11px 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            margin-bottom: 14px;
+            font-size: 14px;
+            background: #fff;
+            color: #222;
+        }
+
+        .login-box input:focus {
+            border-color: #e63e1f;
+            outline: none;
+        }
+
+        .login-box a {
+            font-size: 13px;
+            color: #0056b3;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .login-box a:hover {
+            text-decoration: underline;
+        }
+
+        .login-box button {
+            width: 100%;
+            background: #e63e1f;
+            color: #fff;
+            border: none;
+            padding: 12px;
+            font-weight: 800;
+            font-size: 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .login-box button:hover {
+            background: #c8381c;
+        }
+
+        .login-box p {
+            margin-top: 12px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .promo img {
+            width: 440px;
+            filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.2));
+        }
+
+        footer {
+            background: #264653;
+            color: #ffffff;
+            margin-top: auto;
+            border-top: 1px solid #ddd;
+            padding: 30px 0 10px;
+            font-size: 15px;
+            width: 100%;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            padding: 0 20px;
+        }
+
+        .footer-col {
+            margin-bottom: 20px;
+            min-width: 200px;
+        }
+
+        .footer-col h4 {
+            font-size: 17px;
+            color: #ffdd95;
+            margin-bottom: 10px;
+        }
+
+        .footer-col a {
+            display: block;
+            color: #ffffff;
+            text-decoration: none;
+            margin: 5px 0;
+            transition: 0.2s;
+        }
+
+        .footer-col a:hover {
+            color: #ffdd95;
+            margin-left: 3px;
+        }
+
+        .footer-base {
+            text-align: center;
+            padding: 10px;
+            margin-top: 10px;
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 700px) {
+            .main-container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .promo img {
+                width: 80%;
+                margin: auto;
+            }
+
+            .login-box {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <img src="img/logo1.png" alt="Logo">
+    </header>
+
+    <section class="main-container">
+
+        <div class="login-box">
+            <h2>Acesse sua conta</h2>
+
+            <label>Telefone ou Email</label>
+            <input type="text" placeholder="Digite seu telefone ou email">
+
+            <label>Senha</label>
+            <input type="password" placeholder="Digite sua senha">
+
+            <div style="text-align:right; margin-top:-6px; margin-bottom:10px;">
+                <a href="#">Esqueci minha senha</a>
+            </div>
+
+            <button>Entrar</button>
+
+            <p>Ainda não é membro?
+                <a href="cadastro.html" style="font-weight:bold;">Criar conta</a>
+            </p>
+        </div>
+
+        <div class="promo">
+            <img src="img/logo login2.png" alt="Promo">
+        </div>
+
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+
+            <div class="footer-col">
+                <h3>PontoComPra</h3>
+                <p>A melhor experiência de compras online.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Institucional</h4>
+                <a href="#">Sobre nós</a>
+                <a href="#">Políticas de privacidade</a>
+                <a href="#">Termos de uso</a>
+            </div>
+
+            <div class="footer-col">
+                <h4>Suporte</h4>
+                <a href="#">Central de ajuda</a>
+                <a href="#">Pedidos</a>
+                <a href="#">Trocas & devoluções</a>
+                <a href="#">Fale conosco</a>
+            </div>
+
+            <div class="footer-col">
+                <h4>Redes Sociais</h4>
+                <div class="social">
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="footer-base">
+            © 2025 PontoComPra — Todos os Direitos Reservados.
+        </div>
+    </footer>
+    <script>
+        async function carregarClientesJSON() {
+            const res = await fetch("PontoComPra.json");
+            const data = await res.json();
+            return data[2]; // índice 2 = lista de clientes
+        }
+
+        async function fazerLogin() {
+            const login = document.querySelectorAll('.login-box input')[0].value.trim();
+            const senha = document.querySelectorAll('.login-box input')[1].value.trim();
+
+            if (login === "" || senha === "") {
+                alert("Preencha todos os campos.");
+                return;
+            }
+
+            const clientesJSON = await carregarClientesJSON();
+            const clientesLS = JSON.parse(localStorage.getItem("clientesCadastrados")) || [];
+
+            // Junta JSON + LocalStorage
+            const todosClientes = [
+                ...clientesJSON,
+                ...clientesLS.map((c, i) => ({
+                    cod_cliente: 1000 + i, // apenas para manter formato
+                    nome: c.nome,
+                    email: c.email,
+                    CPF: c.cpf,
+                    senha: c.senha,
+                    endereco: c.endereco,
+                    cod_perfil: 6
+                }))
+            ];
+
+            // Normaliza CPF removendo pontuação
+            const loginLimpo = login.replace(/\D/g, "");
+
+            const clienteEncontrado = todosClientes.find(c =>
+                c.email === login ||
+                c.CPF === loginLimpo
+            );
+
+            if (!clienteEncontrado) {
+                alert("Usuário não encontrado.");
+                return;
+            }
+
+            if (clienteEncontrado.senha !== senha) {
+                alert("Senha incorreta.");
+                return;
+            }
+
+            alert("Login realizado com sucesso! 🔓");
+
+            window.location.href = "home.html?email=" + encodeURIComponent(clienteEncontrado.email);
+        }
+
+        document.querySelector(".login-box button").onclick = fazerLogin;
+    </script>
+</body>
+
+</html>

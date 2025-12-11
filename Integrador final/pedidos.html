@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meus Pedidos - PontoComPra</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://kit.fontawesome.com/f1678f6986.js" crossorigin="anonymous"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <style>
+        .pedidos-container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 20px;
+            min-height: 60vh;
+        }
+
+        .pedidos-titulo {
+            font-size: 32px;
+            color: #333;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .filtros-pedidos {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .filtro-btn {
+            padding: 10px 20px;
+            border: 2px solid #e63e1f;
+            background: white;
+            color: #e63e1f;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .filtro-btn:hover,
+        .filtro-btn.active {
+            background: #e63e1f;
+            color: white;
+        }
+
+        .pedido-card {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .pedido-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .pedido-info {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .pedido-info-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .pedido-info-label {
+            font-size: 12px;
+            color: #777;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .pedido-info-value {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .pedido-status {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .status-aguardando {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-caminho {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .status-finalizado {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-reembolso {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .pedido-produtos {
+            margin-top: 20px;
+        }
+
+        .produto-pedido {
+            display: flex;
+            gap: 15px;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            align-items: center;
+        }
+
+        .produto-pedido img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            border-radius: 8px;
+            background: white;
+            padding: 5px;
+        }
+
+        .produto-pedido-info {
+            flex: 1;
+        }
+
+        .produto-pedido-nome {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .produto-pedido-detalhes {
+            font-size: 14px;
+            color: #777;
+        }
+
+        .pedido-resumo {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid #f0f0f0;
+        }
+
+        .pedido-resumo-linha {
+            display: flex;
+            justify-content: space-between;
+            margin: 8px 0;
+            font-size: 15px;
+        }
+
+        .pedido-total {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px solid #e0e0e0;
+            font-size: 20px;
+            font-weight: 700;
+            color: #e63e1f;
+        }
+
+        .pedido-acoes {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+        }
+
+        .btn-acao {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-detalhes {
+            background: #0074d9;
+            color: white;
+        }
+
+        .btn-detalhes:hover {
+            background: #0056b3;
+        }
+
+        .btn-rastrear {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-rastrear:hover {
+            background: #218838;
+        }
+
+        .btn-cancelar {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-cancelar:hover {
+            background: #c82333;
+        }
+
+        .sem-pedidos {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .sem-pedidos i {
+            font-size: 80px;
+            color: #ddd;
+            margin-bottom: 20px;
+        }
+
+        .sem-pedidos h2 {
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .sem-pedidos p {
+            color: #999;
+            margin-bottom: 30px;
+        }
+
+        .btn-ir-compras {
+            display: inline-block;
+            padding: 15px 30px;
+            background: #e63e1f;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-ir-compras:hover {
+            background: #c5331a;
+        }
+
+        @media (max-width: 768px) {
+            .pedido-header {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+
+            .pedido-info {
+                gap: 15px;
+            }
+
+            .produto-pedido {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .pedido-acoes {
+                flex-direction: column;
+            }
+
+            .btn-acao {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <script>
+        const emailURL = new URLSearchParams(window.location.search).get("email");
+
+        async function carregarClientesJSON() {
+            const res = await fetch("PontoComPra.json");
+            const data = await res.json();
+            return {
+                perfis: data[1],
+                clientes: data[2]
+            };
+        }
+
+        async function buscarUsuario(email) {
+            const { perfis, clientes } = await carregarClientesJSON();
+            const clientesLS = JSON.parse(localStorage.getItem("clientesCadastrados")) || [];
+
+            // junta clientes do JSON + localStorage
+            const todos = [
+                ...clientes,
+                ...clientesLS.map(c => ({
+                    nome: c.nome,
+                    email: c.email,
+                    CPF: c.cpf,
+                    senha: c.senha,
+                    endereco: c.endereco,
+                    cod_perfil: 6
+                }))
+            ];
+
+            const usuario = todos.find(u => u.email === email);
+            return { usuario, perfis };
+        }
+
+        (async () => {
+            const { usuario, perfis } = await buscarUsuario(emailURL);
+
+            if (!usuario) {
+                window.location.href = "index.html";
+                return;
+            }
+
+            // Define o usuário globalmente
+            window.usuarioLogado = usuario;
+
+            // Atualiza interface quando DOM estiver pronto
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', atualizarInterface);
+            } else {
+                atualizarInterface();
+            }
+
+            function atualizarInterface() {
+                const perfil = perfis.find(p => p.cod_perfil === usuario.cod_perfil);
+                document.getElementById("nomeus").textContent = usuario.nome;
+                document.getElementById("perf").textContent = perfil ? perfil.descricao : "Cliente";
+                document.getElementById("ender").textContent = "Endereço: " + usuario.endereco;
+                document.getElementById("logoHomeLink").href = `home.html?email=${encodeURIComponent(usuario.email)}`;
+            }
+        })();
+    </script>
+
+    <div id="nav">
+        <div id="sup">
+            <!-- LOGO: agora linka para home.html mantendo parâmetro email -->
+            <a id="logoHomeLink"><img src="img/logo1.png" alt="Logo"></a>
+
+            <div id="overlay"></div>
+
+            <!-- MENU LATERAL -->
+            <aside id="sideMenu">
+                <div class="perfil">
+                    <div class="foto">
+                        <svg viewBox="0 0 24 24">
+                            <path fill="#777"
+                                d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v1.2h19.2v-1.2c0-3.2-6.4-4.8-9.6-4.8z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 id="nomeus"></h3>
+                        <span id='perf' class="cargo"></span>
+                    </div>
+                </div>
+
+                <div class="secao">
+                    <p class="titulo">Local de Entrega</p>
+                    <p class="desc" id="ender">Cep: 00000-000</p>
+                </div>
+
+                <div class="secao">
+                    <p class="titulo">Método de Pagamento</p>
+                    <p class="desc">Cartão Virtual</p>
+                </div>
+
+                <div class="secao">
+                    <p class="titulo">Pedidos em andamento</p>
+
+                    <div class="item" onclick="verPedidos('todos')">
+                        <i class="fa-solid fa-list"></i> Todos os Pedidos
+                    </div>
+                    <div class="item" onclick="verPedidos('aguardando')">
+                        <i class="fa-solid fa-clock"></i> Aguardando Pagamento
+                    </div>
+                    <div class="item" onclick="verPedidos('caminho')">
+                        <i class="fa-solid fa-truck"></i> A caminho
+                    </div>
+                    <div class="item" onclick="verPedidos('finalizado')">
+                        <i class="fa-solid fa-check-circle"></i> Finalizados
+                    </div>
+                    <div class="item" onclick="verPedidos('reembolso')">
+                        <i class="fa-solid fa-undo"></i> Reembolso
+                    </div>
+                </div>
+
+                <div class="secao">
+                    <div class="item">Configurações do Perfil</div>
+                    <div class="item">Sair</div>
+                </div>
+            </aside>
+
+            <div id="perfilEditor">
+                <h2>Editar Perfil</h2>
+
+                <label>Nome:</label>
+                <input id="editNome" type="text">
+
+                <label>Email:</label>
+                <input id="editEmail" type="email">
+
+                <label>CPF:</label>
+                <input id="editCPF" type="text">
+
+                <label>Senha:</label>
+                <input id="editSenha" type="password">
+
+                <label>Endereço:</label>
+                <input id="editEnd" type="text">
+
+                <button onclick="salvarPerfil()">Salvar Alterações</button>
+                <button onclick="fecharEditor()">Fechar</button>
+            </div>
+
+            <script>
+                // Aguarda o DOM carregar completamente
+                document.addEventListener('DOMContentLoaded', function () {
+                    const sideMenu = document.getElementById("sideMenu");
+                    const overlay = document.getElementById("overlay");
+                    const menuBtn = document.getElementById("menu");
+
+                    if (menuBtn && sideMenu && overlay) {
+                        menuBtn.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            sideMenu.style.left = "0px";
+                            overlay.style.display = "block";
+                        });
+
+                        overlay.addEventListener("click", () => {
+                            sideMenu.style.left = "-300px";
+                            overlay.style.display = "none";
+                        });
+                    }
+                });
+                document.addEventListener("DOMContentLoaded", () => {
+                    document.getElementById("nomeus").textContent = usuarioLogado.nome;
+                    document.getElementById("perf").textContent = usuarioLogado.perfil ?? "Cliente";
+                    document.getElementById("ender").textContent = "Endereço: " + usuarioLogado.endereco;
+
+                    // Link da logo
+                    document.getElementById("logoHomeLink").href =
+                        `home.html?email=${encodeURIComponent(usuarioLogado.email)}`;
+                });
+            </script>
+
+            <script>
+                // Aguarda DOM carregar para configurar editor de perfil
+                document.addEventListener('DOMContentLoaded', function () {
+                    // Configura botão de editar perfil após um pequeno delay
+                    setTimeout(() => {
+                        const itensMenu = document.querySelectorAll("#sideMenu .item");
+                        const editarBtn = Array.from(itensMenu).find(i => i.textContent.includes("Configurações"));
+                        const sairBtn = Array.from(itensMenu).find(i => i.textContent.includes("Sair"));
+
+
+                        if (editarBtn) {
+                            editarBtn.onclick = function () {
+                                const u = window.usuarioLogado;
+                                if (u) {
+                                    document.getElementById("editNome").value = u.nome;
+                                    document.getElementById("editEmail").value = u.email;
+                                    document.getElementById("editCPF").value = u.CPF;
+                                    document.getElementById("editSenha").value = u.senha;
+                                    document.getElementById("editEnd").value = u.endereco;
+
+                                    document.getElementById("perfilEditor").style.display = "block";
+                                    document.getElementById("overlay").style.display = "block";
+                                }
+                            };
+                        }
+
+                        if (sairBtn) {
+                            sairBtn.onclick = function () {
+                                if (confirm("Tem certeza que deseja sair?")) {
+                                    window.location.href = "index.html";
+                                }
+                            };
+                        }
+                    }, 500);
+                });
+
+                /* ---------- FECHAR ---------- */
+                function fecharEditor() {
+                    const sideMenu = document.getElementById("sideMenu");
+                    const overlay = document.getElementById("overlay");
+
+                    document.getElementById("perfilEditor").style.display = "none";
+
+                    // Se o menu lateral estiver aberto (left = "0px"), mantém o overlay
+                    if (sideMenu.style.left === "0px") {
+                        overlay.style.display = "block"; // ✅ Mantém para poder fechar o menu
+                    } else {
+                        overlay.style.display = "none";
+                    }
+                }
+                /* ---------- SALVAR PERFIL ---------- */
+                async function salvarPerfil() {
+                    const u = window.usuarioLogado;
+                    if (!u) return;
+
+                    // Pega valores dos campos
+                    const novoNome = document.getElementById("editNome").value.trim();
+                    const novoEmail = document.getElementById("editEmail").value.trim();
+                    const novoCPF = document.getElementById("editCPF").value.trim();
+                    const novaSenha = document.getElementById("editSenha").value.trim();
+                    const novoEnd = document.getElementById("editEnd").value.trim();
+
+                    // Validações básicas
+                    if (!novoNome || !novoEmail || !novoCPF || !novaSenha || !novoEnd) {
+                        alert("Por favor, preencha todos os campos!");
+                        return;
+                    }
+
+                    // Atualiza objeto do usuário
+                    u.nome = novoNome;
+                    u.email = novoEmail;
+                    u.CPF = novoCPF;
+                    u.senha = novaSenha;
+                    u.endereco = novoEnd;
+
+                    // Atualiza localStorage se for usuário cadastrado localmente
+                    const clientesLS = JSON.parse(localStorage.getItem("clientesCadastrados")) || [];
+                    const index = clientesLS.findIndex(c => c.email === u.email);
+
+                    if (index !== -1) {
+                        clientesLS[index] = {
+                            nome: u.nome,
+                            email: u.email,
+                            cpf: u.CPF,
+                            senha: u.senha,
+                            endereco: u.endereco
+                        };
+                        localStorage.setItem("clientesCadastrados", JSON.stringify(clientesLS));
+                    }
+
+                    // Atualiza interface
+                    document.getElementById("nomeus").textContent = u.nome;
+                    document.getElementById("ender").textContent = "Endereço: " + u.endereco;
+
+                    alert("Perfil atualizado com sucesso!");
+                    fecharEditor();
+
+                    // Atualiza URL se email mudou
+                    if (novoEmail !== new URLSearchParams(window.location.search).get("email")) {
+                        window.location.search = "?email=" + encodeURIComponent(novoEmail);
+                    }
+                }
+            </script>
+            <div id="search">
+                <input id="busca" class="barra" type="text" placeholder="Busque na PontoComPra">
+                <a id="btnBuscar"><i id="lupa" class="fa-solid fa-magnifying-glass"></i></a>
+
+                <div id="suggestions"></div>
+            </div>
+            <script>
+                let produtosBusca = [];
+
+                // Remove acentos + deixa minúsculo
+                function normalizar(str) {
+                    return str.normalize("NFD")
+                        .replace(/[̀-ͯ]/g, "")
+                        .toLowerCase();
+                }
+
+                // carregar produtos
+                fetch("PontoComPra.json")
+                    .then(r => r.json())
+                    .then(data => produtosBusca = data[4]);
+
+                const input = document.getElementById("busca");
+                const sugestoes = document.getElementById("suggestions");
+                const btnBuscar = document.getElementById("btnBuscar");
+
+                input.addEventListener("input", () => {
+                    const texto = normalizar(input.value.trim());
+
+                    if (texto.length === 0) {
+                        sugestoes.style.display = "none";
+                        return;
+                    }
+
+                    const filtrados = produtosBusca.filter(p =>
+                        normalizar(p.nome).includes(texto)
+                    ).slice(0, 8);
+
+                    if (filtrados.length === 0) {
+                        sugestoes.innerHTML = `<div class='suggestion-item'>
+        <span class="suggestion-name">Nenhum produto encontrado</span>
+    </div>`;
+                        sugestoes.style.display = "block";
+                        return;
+                    }
+
+                    sugestoes.innerHTML = filtrados.map(p => {
+                        const preco = p.promocao ? (p.preco - p.promocao) : p.preco;
+                        return `
+        <div class="suggestion-item" data-nome="${p.nome}">
+            <img class="suggestion-img" src="${p.link}">
+            <div>
+                <div class="suggestion-name">${p.nome}</div>
+                <div class="suggestion-price">R$ ${preco.toFixed(2)}</div>
+            </div>
+        </div>
+    `;
+                    }).join("");
+
+                    sugestoes.style.display = "block";
+                });
+
+                // clique em sugestão
+                sugestoes.addEventListener("click", (e) => {
+                    const item = e.target.closest(".suggestion-item");
+                    if (!item) return;
+
+                    const termo = item.dataset.nome;
+                    const email = new URLSearchParams(window.location.search).get("email");
+                    window.location.href = `produtos.html?busca=${encodeURIComponent(termo)}&email=${encodeURIComponent(email)}`;
+                });
+
+                // enter → buscar
+                input.addEventListener("keydown", (e) => {
+                    if (e.key === "Enter") buscarAgora();
+                });
+
+                btnBuscar.addEventListener("click", buscarAgora);
+
+                function buscarAgora() {
+                    const termo = input.value.trim();
+                    if (termo.length > 0) {
+                        const email = new URLSearchParams(window.location.search).get("email");
+                        window.location.href = `produtos.html?busca=${encodeURIComponent(termo)}&email=${encodeURIComponent(email)}`;
+                    }
+                }
+            </script>
+        </div>
+        <div id="inf">
+            <ul>
+                <li><i id='menu' class="fa-solid fa-bars"></i><a href='#' id="linkMenu">Menu</a></li>
+                <li><a id="linkPromocoes" href="#">Promoções</a></li>
+                <li><a id="linkImperdiveis" href="#">Imperdíveis</a></li>
+                <li><a id="linkCupons" href="#">Cupons</a></li>
+                <li><a id="linkAtendimento" href="#">Atendimento ao Cliente</a></li>
+                <li><a id="linkAdmin">Admin</a></li>
+                <li style="float: right;">
+                    <a id="linkCarrinho">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <script>
+            // Configurar links de navegação com email do usuário
+            const email = new URLSearchParams(window.location.search).get("email");
+            const emailParam = email ? `email=${encodeURIComponent(email)}` : '';
+
+            // Link do carrinho
+            document.getElementById("linkCarrinho").href = `comprascarrinho.html?${emailParam}`;
+
+            // Link do menu (volta para home)
+            document.getElementById("linkMenu").href = `home.html?${emailParam}`;
+
+            // Link de Promoções
+            document.getElementById("linkPromocoes").href = `produtos.html?filtro=promocoes&${emailParam}`;
+
+            // Link de Imperdíveis
+            document.getElementById("linkImperdiveis").href = `produtos.html?filtro=imperdiveis&${emailParam}`;
+
+            // ✅ NOVOS LINKS - ADICIONE ESTAS LINHAS:
+            document.getElementById("linkCupons").href = `cupons.html?${emailParam}`;
+            document.getElementById("linkAtendimento").href = `atendimento.html?${emailParam}`;
+
+            // Link do Admin
+            const linkAdmin = document.getElementById("linkAdmin");
+            if (linkAdmin) {
+                linkAdmin.href = `admin.html?${emailParam}`;
+            }
+        </script>
+    </div>
+
+    <div class="pedidos-container">
+        <h1 class="pedidos-titulo">Meus Pedidos</h1>
+
+        <div class="filtros-pedidos">
+            <button class="filtro-btn active" onclick="filtrarPedidos('todos')">Todos</button>
+            <button class="filtro-btn" onclick="filtrarPedidos('aguardando')">Aguardando Pagamento</button>
+            <button class="filtro-btn" onclick="filtrarPedidos('caminho')">A Caminho</button>
+            <button class="filtro-btn" onclick="filtrarPedidos('finalizado')">Finalizados</button>
+            <button class="filtro-btn" onclick="filtrarPedidos('reembolso')">Reembolso</button>
+        </div>
+
+        <div id="listaPedidos"></div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-col">
+                <h3>PontoComPra</h3>
+                <p>A melhor experiência de compras online.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Institucional</h4>
+                <a href="#">Sobre nós</a>
+                <a href="#">Políticas de privacidade</a>
+                <a href="#">Termos de uso</a>
+            </div>
+
+            <div class="footer-col">
+                <h4>Suporte</h4>
+                <a href="#">Central de ajuda</a>
+                <a href="#">Pedidos</a>
+                <a href="#">Trocas & devoluções</a>
+                <a href="#">Fale conosco</a>
+            </div>
+
+            <div class="footer-col">
+                <h4>Redes Sociais</h4>
+                <div class="social">
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-base">
+            © 2025 PontoComPra – Todos os Direitos Reservados.
+        </div>
+    </footer>
+
+    <script>
+        let filtroAtual = 'todos';
+
+        function carregarPedidos() {
+            const pedidos = JSON.parse(localStorage.getItem('pedidos')) || [];
+            const pedidosUsuario = pedidos.filter(p => p.emailCliente === emailURL);
+
+            const listaPedidos = document.getElementById('listaPedidos');
+
+            if (pedidosUsuario.length === 0) {
+                listaPedidos.innerHTML = `
+                    <div class="sem-pedidos">
+                        <i class="fa-solid fa-clipboard-list"></i>
+                        <h2>Você ainda não tem pedidos</h2>
+                        <p>Comece a explorar nossos produtos e faça seu primeiro pedido!</p>
+                        <a href="home.html?email=${encodeURIComponent(emailURL)}" class="btn-ir-compras">
+                            Começar a Comprar
+                        </a>
+                    </div>
+                `;
+                return;
+            }
+
+            const pedidosFiltrados = filtroAtual === 'todos'
+                ? pedidosUsuario
+                : pedidosUsuario.filter(p => p.status === filtroAtual);
+
+            if (pedidosFiltrados.length === 0) {
+                listaPedidos.innerHTML = `
+                    <div class="sem-pedidos">
+                        <i class="fa-solid fa-filter"></i>
+                        <h2>Nenhum pedido encontrado</h2>
+                        <p>Não há pedidos com o status "${filtroAtual}"</p>
+                    </div>
+                `;
+                return;
+            }
+
+            listaPedidos.innerHTML = pedidosFiltrados.map(pedido => {
+                const statusClass = `status-${pedido.status}`;
+                const statusTexto = {
+                    'aguardando': 'Aguardando Pagamento',
+                    'caminho': 'A Caminho',
+                    'finalizado': 'Finalizado',
+                    'reembolso': 'Reembolso'
+                }[pedido.status];
+
+                const produtosHTML = pedido.produtos.map(prod => `
+                    <div class="produto-pedido">
+                        <img src="${prod.link}" alt="${prod.nome}">
+                        <div class="produto-pedido-info">
+                            <div class="produto-pedido-nome">${prod.nome}</div>
+                            <div class="produto-pedido-detalhes">
+                                Quantidade: ${prod.quantidade} | 
+                                Preço: R$ ${(prod.precoFinal * prod.quantidade).toFixed(2)}
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+
+                return `
+                    <div class="pedido-card">
+                        <div class="pedido-header">
+                            <div class="pedido-info">
+                                <div class="pedido-info-item">
+                                    <span class="pedido-info-label">Número do Pedido</span>
+                                    <span class="pedido-info-value">#${pedido.numeroPedido}</span>
+                                </div>
+                                <div class="pedido-info-item">
+                                    <span class="pedido-info-label">Data</span>
+                                    <span class="pedido-info-value">${pedido.data}</span>
+                                </div>
+                            </div>
+                            <span class="pedido-status ${statusClass}">${statusTexto}</span>
+                        </div>
+
+                        <div class="pedido-produtos">
+                            ${produtosHTML}
+                        </div>
+
+                        <div class="pedido-resumo">
+                            <div class="pedido-resumo-linha">
+                                <span>Subtotal:</span>
+                                <span>R$ ${pedido.subtotal.toFixed(2)}</span>
+                            </div>
+                            <div class="pedido-resumo-linha">
+                                <span>Frete:</span>
+                                <span>R$ ${pedido.frete.toFixed(2)}</span>
+                            </div>
+                            ${pedido.cupom ? `
+                                <div class="pedido-resumo-linha" style="color: #28a745;">
+                                    <span>Cupom (${pedido.cupom}):</span>
+                                    <span>-R$ ${pedido.descontoCupom.toFixed(2)}</span>
+                                </div>
+                            ` : ''}
+                            <div class="pedido-total">
+                                <span>Total:</span>
+                                <span>R$ ${pedido.total.toFixed(2)}</span>
+                            </div>
+                        </div>
+
+                        <div class="pedido-acoes">
+                            ${pedido.status === 'caminho' ? `
+                                <button class="btn-acao btn-rastrear" onclick="rastrearPedido('${pedido.numeroPedido}')">
+                                    <i class="fa-solid fa-truck"></i> Rastrear
+                                </button>
+                            ` : ''}
+                            ${pedido.status === 'aguardando' ? `
+                                <button class="btn-acao btn-cancelar" onclick="cancelarPedido('${pedido.numeroPedido}')">
+                                    <i class="fa-solid fa-times"></i> Cancelar
+                                </button>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function filtrarPedidos(status) {
+            filtroAtual = status;
+
+            document.querySelectorAll('.filtro-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            event.target.classList.add('active');
+
+            carregarPedidos();
+        }
+
+        function rastrearPedido(numeroPedido) {
+            alert(`Rastreamento do pedido #${numeroPedido}\n\nEm desenvolvimento...`);
+        }
+
+        function cancelarPedido(numeroPedido) {
+            if (confirm(`Deseja realmente cancelar o pedido #${numeroPedido}?`)) {
+                const pedidos = JSON.parse(localStorage.getItem('pedidos')) || [];
+                const pedido = pedidos.find(p => p.numeroPedido === numeroPedido);
+
+                if (pedido) {
+                    pedido.status = 'reembolso';
+                    localStorage.setItem('pedidos', JSON.stringify(pedidos));
+                    alert('Pedido cancelado! O reembolso será processado em até 7 dias úteis.');
+                    carregarPedidos();
+                }
+            }
+        }
+
+        carregarPedidos();
+    </script>
+</body>
+
+</html>

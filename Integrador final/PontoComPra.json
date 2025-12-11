@@ -1,0 +1,1263 @@
+[
+  [
+    {
+      "nomeCupom": "PRIMEIRACOMPRA",
+      "descricao": "10% de desconto na primeira compra",
+      "tipo": "desconto",
+      "desconto": 0.1
+    },
+    {
+      "nomeCupom": "FRETEGRATIS",
+      "descricao": "Frete grátis para todo o Brasil",
+      "tipo": "frete",
+      "desconto": 0
+    }
+  ],
+  [
+    {
+      "cod_perfil": 1,
+      "descricao": "Funcionário"
+    },
+    {
+      "cod_perfil": 2,
+      "descricao": "Gerente de Marketing Digital"
+    },
+    {
+      "cod_perfil": 3,
+      "descricao": "Gestor de Produtos"
+    },
+    {
+      "cod_perfil": 4,
+      "descricao": "Desenvolvedor"
+    },
+    {
+      "cod_perfil": 5,
+      "descricao": "Designer Gráfico de E-commerce"
+    },
+    {
+      "cod_perfil": 6,
+      "descricao": "Cliente"
+    }
+  ],
+  [
+    {
+      "cod_cliente": 1,
+      "nome": "João Silva",
+      "CPF": "78121859077",
+      "email": "joao.silva@email.com",
+      "senha": "Jsilva14@",
+      "endereco": "Rua das flores, 123, São Paulo, SP",
+      "cod_perfil": 1
+    },
+    {
+      "cod_cliente": 2,
+      "nome": "Maria Oliveira",
+      "CPF": "50283716010",
+      "email": "maria.oliveira@email.com",
+      "senha": "Maria_4",
+      "endereco": "Av. José Alves de Azevedo, 456, Rio de Janeiro, RJ",
+      "cod_perfil": 2
+    },
+    {
+      "cod_cliente": 3,
+      "nome": "Carlos Souza",
+      "CPF": "31158029004",
+      "email": "carlos.souza@email.com",
+      "senha": "Carlos2025!",
+      "endereco": "Rua Araribá, 789, Belo Horizonte, MG",
+      "cod_perfil": 3
+    },
+    {
+      "cod_cliente": 4,
+      "nome": "Ana Costa",
+      "CPF": "45676243403",
+      "email": "ana.costa@email.com",
+      "senha": "Ananinha_96",
+      "endereco": "Av. Winston Churcill, 101, Curitiba, PR",
+      "cod_perfil": 4
+    },
+    {
+      "cod_cliente": 5,
+      "nome": "Thiago Alves",
+      "CPF": "30926485016",
+      "email": "thiago.alvz@email.com",
+      "senha": "Esquiloalvino_14",
+      "endereco": "Av. Plínio Kroeff, 112, Porto Alegre, RS",
+      "cod_perfil": 5
+    },
+    {
+      "cod_cliente": 6,
+      "nome": "Luciana Pereira Dias",
+      "CPF": "09268923041",
+      "email": "luciana.pereira@email.com",
+      "senha": "Diaslu_01",
+      "endereco": "Av. Oceânica, 131, Salvador, BA",
+      "cod_perfil": 6
+    },
+    {
+      "cod_cliente": 7,
+      "nome": "Fernanda Rocha",
+      "CPF": "71592652034",
+      "email": "fernanda.rocha@email.com",
+      "senha": "Ferocha@3",
+      "endereco": "Av. D, 81, Fortaleza, CE",
+      "cod_perfil": 6
+    },
+    {
+      "cod_cliente": 8,
+      "nome": "Breno Pires dos Santos",
+      "CPF": "89290389052",
+      "email": "breno.pires@email.com",
+      "senha": "bps0602@",
+      "endereco": "Rua Gomes Taborda, 151, Recife, PE",
+      "cod_perfil": 6
+    },
+    {
+      "cod_cliente": 9,
+      "nome": "Juliana Fernandes de Albuquerque",
+      "CPF": "20112671020",
+      "email": "juliana.albuquerque@email.com",
+      "senha": "fernandesA@8",
+      "endereco": "Rua da Prata, 161, Goiânia, GO",
+      "cod_perfil": 6
+    },
+    {
+      "cod_cliente": 10,
+      "nome": "Roberto Lima dos Reis",
+      "CPF": "69791215022",
+      "email": "roberto.lima@email.com",
+      "senha": "robertIn44!",
+      "endereco": "Av. Doutor Laerte Vieira Gonçalves, 171, Minas Gerais, MG",
+      "cod_perfil": 6
+    },
+    {
+      "cod_cliente": 11,
+      "nome": "Guilherme",
+      "CPF": "14564867644",
+      "email": "guilherme.sar@gmail.com",
+      "senha": "adm123",
+      "endereco": "38400757",
+      "cod_perfil": 4
+    }
+  ],
+  [
+    {
+      "cod_categoria": 1,
+      "nome": "Acessórios",
+      "caminho": "img/acessorios.jpg"
+    },
+    {
+      "cod_categoria": 2,
+      "nome": "Tecnologia",
+      "caminho": "img/tecnologia.png"
+
+    },
+    {
+      "cod_categoria": 3,
+      "nome": "Pets",
+      "caminho": "img/pet.png"
+    },
+    {
+      "cod_categoria": 4,
+      "nome": "Moda Feminina",
+      "caminho": "img/mfeminina.png"
+    },
+    {
+      "cod_categoria": 5,
+      "nome": "Moda Masculina",
+      "caminho": "img/mmasculina.png"
+    },
+    {
+      "cod_categoria": 6,
+      "nome": "Livros",
+      "caminho": "img/livros.png"
+    },
+    {
+      "cod_categoria": 7,
+      "nome": "Eletrodomésticos",
+      "caminho": "img/eletros.png"
+    },
+    {
+      "cod_categoria": 8,
+      "nome": "Esportes",
+      "caminho": "img/esporte.png"
+    },
+    {
+      "cod_categoria": 9,
+      "nome": "Jogos",
+      "caminho": "img/jogod.png"
+    },
+    {
+      "cod_categoria": 10,
+      "nome": "Maquiagem",
+      "caminho": "img/maquiagem.png"
+    }
+  ],
+  [
+  {
+    "cod_produ": 1,
+    "nome": "Camiseta Algodão Premium",
+    "preco": 54.90,
+    "descricao": "Camiseta masculina 100% algodão, corte reto, disponível nas cores preta, branca e cinza.",
+    "qtd_estoque": 150,
+    "promocao": 20.00,
+    "cod_categoria": 1,
+    "link": "img/CamisetaAlgodaoPremium.jpg"
+  },
+  {
+    "cod_produ": 2,
+    "nome": "Tênis Esportivo Runner Pro",
+    "preco": 219.90,
+    "descricao": "Tênis leve com amortecimento em EVA, ideal para corridas e treinos diários. Cabedal respirável.",
+    "qtd_estoque": 80,
+    "promocao": null,
+    "cod_categoria": 1,
+    "link": "img/TenisEsportivoRunnerPro.jpg"
+  },
+  {
+    "cod_produ": 3,
+    "nome": "Notebook Lenovo IdeaPad 3i",
+    "preco": 3249.00,
+    "descricao": "Notebook com processador Intel Core i5 11ª geração, 8GB RAM, SSD 512GB e tela Full HD 15.6\".",
+    "qtd_estoque": 35,
+    "promocao": 150.00,
+    "cod_categoria": 2,
+    "link": "img/NotebookLenovoIdeaPad3i.jpg"
+  },
+  {
+    "cod_produ": 4,
+    "nome": "Mouse Gamer Scorpion X7",
+    "preco": 139.50,
+    "descricao": "Mouse óptico com 7 botões, sensor de alta precisão, iluminação RGB e DPI ajustável até 7200.",
+    "qtd_estoque": 200,
+    "promocao": null,
+    "cod_categoria": 2,
+    "link": "img/MouseGamerScorpionX7.jpg"
+  },
+  {
+    "cod_produ": 5,
+    "nome": "Smartphone XYZ Max 128GB",
+    "preco": 1949.00,
+    "descricao": "Smartphone com tela AMOLED 6.7\", câmera tripla de 64MP, bateria de 5000mAh e Android 13.",
+    "qtd_estoque": 50,
+    "promocao": 200.00,
+    "cod_categoria": 2,
+    "link": "img/SmartphoneXYZMax128GB.jpg"
+  },
+  {
+    "cod_produ": 6,
+    "nome": "Fone de Ouvido Bluetooth TWS X10",
+    "preco": 99.90,
+    "descricao": "Fone intra-auricular com cancelamento de ruído passivo, microfone embutido e estojo com carregamento rápido.",
+    "qtd_estoque": 120,
+    "promocao": null,
+    "cod_categoria": 2,
+    "link": "img/FoneDeOuvidoBluetoothTWSX10.jpg"
+  },
+  {
+    "cod_produ": 7,
+    "nome": "Cadeira Gamer Reclinável DragonX",
+    "preco": 899.00,
+    "descricao": "Cadeira ergonômica com estofado em PU, ajuste de altura, inclinação até 180º e apoio lombar.",
+    "qtd_estoque": 20,
+    "promocao": 100.00,
+    "cod_categoria": 3,
+    "link": "img/CadeiraGamerReclinávelDragonX.jpg"
+  },
+  {
+    "cod_produ": 8,
+    "nome": "Smartwatch FitBand V2",
+    "preco": 249.00,
+    "descricao": "Relógio inteligente com monitor de frequência cardíaca, oxímetro, contador de passos e notificações.",
+    "qtd_estoque": 75,
+    "promocao": 30.00,
+    "cod_categoria": 2,
+    "link": "img/SmartwatchFitBandV2.jpg"
+  },
+  {
+    "cod_produ": 9,
+    "nome": "Carregador Rápido Turbo 20W USB-C",
+    "preco": 64.90,
+    "descricao": "Carregador compatível com dispositivos Android e iOS, com tecnologia QuickCharge 3.0 e proteção contra sobrecarga.",
+    "qtd_estoque": 140,
+    "promocao": null,
+    "cod_categoria": 2,
+    "link": "img/CarregadorRápidoTurbo20WUSBC.jpg"
+  },
+  {
+    "cod_produ": 10,
+    "nome": "Teclado Mecânico RGB ABNT2",
+    "preco": 319.90,
+    "descricao": "Teclado mecânico com switches blue, estrutura reforçada, iluminação RGB e layout brasileiro completo ABNT2.",
+    "qtd_estoque": 65,
+    "promocao": 50.00,
+    "cod_categoria": 2,
+    "link": "img/TecladoMecânicoRGBABNT2.jpg"
+  },
+  {
+    "cod_produ": 11,
+    "nome": "Apple iPhone 16 Pro Max 1TB",
+    "preco": 12599.10,
+    "descricao": "Smartphone com 1TB de armazenamento, tela de 6.9, câmera traseira de 48MP e frontal de 12MP.",
+    "qtd_estoque": 90,
+    "promocao": null,
+    "cod_categoria": 2,
+    "link": "img/AppleiPhone16ProMax1TB.jpg"
+  },
+  {
+    "cod_produ": 12,
+    "nome": "Vestido Midi Floral",
+    "preco": 139.90,
+    "descricao": "Vestido midi em viscose, estampa floral, modelagem evasê com decote em V e mangas curtas.",
+    "qtd_estoque": 60,
+    "promocao": 20.00,
+    "cod_categoria": 1,
+    "link": "img/VestidoMidiFloral.jpg"
+  },
+  {
+    "cod_produ": 13,
+    "nome": "Jaqueta Corta-Vento Unissex",
+    "preco": 179.90,
+    "descricao": "Jaqueta leve resistente à água, com capuz embutido e bolsos laterais, ideal para dias frescos.",
+    "qtd_estoque": 70,
+    "promocao": null,
+    "cod_categoria": 1,
+    "link": "img/JaquetaCortaVentoUnissex.jpg"
+  },
+  {
+    "cod_produ": 14,
+    "nome": "Short Jeans Feminino Destroyed",
+    "preco": 89.90,
+    "descricao": "Short jeans com barra desfiada, cintura alta, fechamento em zíper e botão metálico.",
+    "qtd_estoque": 100,
+    "promocao": 10.00,
+    "cod_categoria": 1,
+    "link": "img/ShortJeansFemininoDestroyed.jpg"
+  },
+  {
+    "cod_produ": 15,
+    "nome": "Camisa Social Slim Fit",
+    "preco": 109.00,
+    "descricao": "Camisa masculina em algodão, corte slim, manga longa e colarinho italiano, ideal para ambientes formais.",
+    "qtd_estoque": 55,
+    "promocao": null,
+    "cod_categoria": 1,
+    "link": "img/CamisaSocialSlimFit.jpg"
+  },
+  {
+    "cod_produ": 16,
+    "nome": "Blusa Canelada Gola Alta",
+    "preco": 69.90,
+    "descricao": "Blusa feminina com tecido canelado, gola alta e modelagem ajustada, perfeita para meia estação.",
+    "qtd_estoque": 80,
+    "promocao": null,
+    "cod_categoria": 1,
+    "link": "img/BlusaCaneladaGolaAlta.jpg"
+  },
+  {
+    "cod_produ": 17,
+    "nome": "Conjunto Moletom Feminino",
+    "preco": 159.90,
+    "descricao": "Conjunto de moletom flanelado, composto por blusa com capuz e calça jogger, super confortável.",
+    "qtd_estoque": 40,
+    "promocao": 15.00,
+    "cod_categoria": 1,
+    "link": "img/ConjuntoMoletomFeminino.jpg"
+  },
+  {
+    "cod_produ": 18,
+    "nome": "Saia Plissada Midi",
+    "preco": 89.90,
+    "descricao": "Saia midi com pregas plissadas e cós elástico, tecido leve e fluido, ideal para looks casuais e elegantes.",
+    "qtd_estoque": 50,
+    "promocao": null,
+    "cod_categoria": 1,
+    "link": "img/SaiaPlissadaMidi.jpg"
+  },
+  {
+    "cod_produ": 19,
+    "nome": "Regata Básica Masculina",
+    "preco": 39.90,
+    "descricao": "Regata em algodão com modelagem tradicional, disponível em várias cores, perfeita para dias quentes.",
+    "qtd_estoque": 120,
+    "promocao": null,
+    "cod_categoria": 1,
+    "link": "img/RegataBásicaMasculina.jpg"
+  },
+  {
+    "cod_produ": 20,
+    "nome": "Macacão Pantacourt Feminino",
+    "preco": 149.00,
+    "descricao": "Macacão pantacourt com alças ajustáveis, decote reto e estampa moderna. Conforto e estilo juntos.",
+    "qtd_estoque": 45,
+    "promocao": 25.00,
+    "cod_categoria": 1,
+    "link": "img/MacacãoPantacourtFeminino.jpg"
+  },
+  {
+    "cod_produ": 21,
+    "nome": "Brinco de Pérola",
+    "preco": 49.90,
+    "descricao": "Brinco elegante de pérola branca, ideal para ocasiões formais.",
+    "qtd_estoque": 50,
+    "promocao": null,
+    "cod_categoria": 4,
+    "link": "img/BrincodePérola.jpg"
+  },
+  {
+    "cod_produ": 22,
+    "nome": "Colar de Cristal",
+    "preco": 79.90,
+    "descricao": "Colar com pedras de cristal e corrente de prata, sofisticado e delicado.",
+    "qtd_estoque": 30,
+    "promocao": 10.00,
+    "cod_categoria": 4,
+    "link": "img/ColardeCristal.jpg"
+  },
+  {
+    "cod_produ": 23,
+    "nome": "Anel de Prata",
+    "preco": 99.90,
+    "descricao": "Anel de prata com design moderno e elegante, perfeito para o dia a dia.",
+    "qtd_estoque": 20,
+    "promocao": null,
+    "cod_categoria": 4,
+    "link": "img/AneldePrata.jpg"
+  },
+  {
+    "cod_produ": 24,
+    "nome": "Camiseta Oversized",
+    "preco": 59.90,
+    "descricao": "Camiseta 100% algodão, gola careca, modelagem ampla.",
+    "qtd_estoque": 120,
+    "promocao": 15.00,
+    "cod_categoria": 1,
+    "link": "img/CamisetaOversized.jpg"
+  },
+  {
+    "cod_produ": 25,
+    "nome": "Calça Jeans Skinny",
+    "preco": 139.99,
+    "descricao": "Calça jeans azul escuro, elastano, veste justo.",
+    "qtd_estoque": 80,
+    "promocao": null,
+    "cod_categoria": 1,
+    "link": "img/CalçaJeansSkinny.jpg"
+  },
+  {
+    "cod_produ": 26,
+    "nome": "Camisa Social Slim",
+    "preco": 109.90,
+    "descricao": "Camisa manga longa, corte slim, ideal pro trabalho.",
+    "qtd_estoque": 70,
+    "promocao": null,
+    "cod_categoria": 1,
+    "link": "img/CamisaSocialSlim.jpg"
+  },
+  {
+    "cod_produ": 27,
+    "nome": "Blazer Slim Fit",
+    "preco": 219.00,
+    "descricao": "Blazer social acinturado, ideal pra ocasiões formais.",
+    "qtd_estoque": 30,
+    "promocao": 30.00,
+    "cod_categoria": 1,
+    "link": "img/BlazerSlimFit.jpg"
+  },
+  {
+    "cod_produ": 28,
+    "nome": "Moletom Estampado",
+    "preco": 89.90,
+    "descricao": "Moletom unissex com estampa frontal, tecido felpudo.",
+    "qtd_estoque": 100,
+    "promocao": null,
+    "cod_categoria": 1,
+    "link": "img/MoletomEstampado.jpg"
+  }
+  ],
+  [
+    {
+      "cod_cliente_avalia": 1,
+      "data_avaliacao": "2023-11-15",
+      "nota_avaliacao": 5,
+      "comentario": "Produto excelente, é ótimo para usar no calor, chegou rápido e bem embalado.",
+      "cod_cliente": 1,
+      "cod_produ": 1
+    },
+    {
+      "cod_cliente_avalia": 2,
+      "data_avaliacao": "2024-03-10",
+      "nota_avaliacao": 4,
+      "comentario": "Gostei, mas o tamanho podia ser mais justo.",
+      "cod_cliente": 2,
+      "cod_produ": 2
+    },
+    {
+      "cod_cliente_avalia": 3,
+      "data_avaliacao": "2022-07-22",
+      "nota_avaliacao": 5,
+      "comentario": "Notebook muito rápido, ótimo custo-benefício, até o momento tá sendo bom para programar.",
+      "cod_cliente": 3,
+      "cod_produ": 3
+    },
+    {
+      "cod_cliente_avalia": 4,
+      "data_avaliacao": "2021-01-05",
+      "nota_avaliacao": 5,
+      "comentario": "Bem fresquinha e boa para usar na academia.",
+      "cod_cliente": 4,
+      "cod_produ": 19
+    },
+    {
+      "cod_cliente_avalia": 5,
+      "data_avaliacao": "2025-02-18",
+      "nota_avaliacao": 2,
+      "comentario": "Veio com a caixa rasgada, mas funciona.",
+      "cod_cliente": 5,
+      "cod_produ": 5
+    },
+    {
+      "cod_cliente_avalia": 6,
+      "data_avaliacao": "2020-12-30",
+      "nota_avaliacao": 5,
+      "comentario": "Fone excelente, som limpo e bateria dura bem.",
+      "cod_cliente": 6,
+      "cod_produ": 6
+    },
+    {
+      "cod_cliente_avalia": 7,
+      "data_avaliacao": "2019-08-14",
+      "nota_avaliacao": 5,
+      "comentario": "Lindo e o preço compensa.",
+      "cod_cliente": 7,
+      "cod_produ": 14
+    },
+    {
+      "cod_cliente_avalia": 8,
+      "data_avaliacao": "2023-05-20",
+      "nota_avaliacao": 5,
+      "comentario": "Smartwatch bonito e funcional. Superou expectativas.",
+      "cod_cliente": 8,
+      "cod_produ": 8
+    },
+    {
+      "cod_cliente_avalia": 9,
+      "data_avaliacao": "2024-09-09",
+      "nota_avaliacao": 5,
+      "comentario": "Excelente produto, o tecido é perfeito e cai super bem no corpo.",
+      "cod_cliente": 9,
+      "cod_produ": 20
+    },
+    {
+      "cod_cliente_avalia": 10,
+      "data_avaliacao": "2025-04-16",
+      "nota_avaliacao": 5,
+      "comentario": "iPhone incrível, desempenho e câmera sem igual.",
+      "cod_cliente": 10,
+      "cod_produ": 11
+    }
+  ],
+  [
+    {
+      "cod_forne": 1,
+      "CNPJ": "77993225000110",
+      "nome_emp": "Fonseca Neves Textil LTDA",
+      "tipo_pro": "Roupas",
+      "email": "fonsecaneves,ltda@gmail.com",
+      "telefone": "2736519483"
+    },
+    {
+      "cod_forne": 2,
+      "CNPJ": "16832215000109",
+      "nome_emp": "Guedes Avilla Tecnologia LTDA",
+      "tipo_pro": "Eletrônicos",
+      "email": "avillatec.guedes@gmail.com",
+      "telefone": "6321258397"
+    },
+    {
+      "cod_forne": 3,
+      "CNPJ": "76827538000136",
+      "nome_emp": "VP Bijuterias LTDA",
+      "tipo_pro": "Bijuterias",
+      "email": "vpbiju.ltda@gmail.com",
+      "telefone": "1326569339"
+    },
+    {
+      "cod_forne": 4,
+      "CNPJ": "33674419000188",
+      "nome_emp": "Loja Camisetas Premium",
+      "tipo_pro": "Roupas",
+      "email": "contato@camisetaspremium.com",
+      "telefone": "8528610159"
+    },
+    {
+      "cod_forne": 5,
+      "CNPJ": "90101112000190",
+      "nome_emp": "Pantacourt Style",
+      "tipo_pro": "Roupas",
+      "email": "atendimento@pantacourtstyle.com",
+      "telefone": "6177889900"
+    },
+    {
+      "cod_forne": 6,
+      "CNPJ": "04436569000155",
+      "nome_emp": "Apple Store Brasil",
+      "tipo_pro": "Eletrônicos",
+      "email": "suporte@applestore.com",
+      "telefone": "1121234567"
+    },
+    {
+      "cod_forne": 7,
+      "CNPJ": "45862339000135",
+      "nome_emp": "FitWear",
+      "tipo_pro": "Roupas",
+      "email": "vendasfitwear@gmail.com",
+      "telefone": "6199881144"
+    },
+    {
+      "cod_forne": 8,
+      "CNPJ": "12610257000144",
+      "nome_emp": "ZZAB Comércio de Calçados Ltda",
+      "tipo_pro": "Calçados",
+      "email": "comcalcados@gmail.com",
+      "telefone": "1130857724"
+    },
+    {
+      "cod_forne": 9,
+      "CNPJ": "48279915000104",
+      "nome_emp": "D&T BRASIL INDUSTRIA DE ELETRONICOS LTDA",
+      "tipo_pro": "Eletrônicos",
+      "email": "d&t.ltda@gmail.com",
+      "telefone": "1134567890"
+    }
+  ],
+  [
+    {
+      "cod_fornece_produto": 1,
+      "cod_produ": 1,
+      "cod_forne": 4
+    },
+    {
+      "cod_fornece_produto": 2,
+      "cod_produ": 2,
+      "cod_forne": 8
+    },
+    {
+      "cod_fornece_produto": 3,
+      "cod_produ": 3,
+      "cod_forne": 2
+    },
+    {
+      "cod_fornece_produto": 4,
+      "cod_produ": 4,
+      "cod_forne": 2
+    },
+    {
+      "cod_fornece_produto": 5,
+      "cod_produ": 5,
+      "cod_forne": 9
+    },
+    {
+      "cod_fornece_produto": 6,
+      "cod_produ": 6,
+      "cod_forne": 9
+    },
+    {
+      "cod_fornece_produto": 7,
+      "cod_produ": 7,
+      "cod_forne": 6
+    },
+    {
+      "cod_fornece_produto": 8,
+      "cod_produ": 8,
+      "cod_forne": 6
+    },
+    {
+      "cod_fornece_produto": 9,
+      "cod_produ": 9,
+      "cod_forne": 2
+    },
+    {
+      "cod_fornece_produto": 10,
+      "cod_produ": 10,
+      "cod_forne": 6
+    },
+    {
+      "cod_fornece_produto": 11,
+      "cod_produ": 11,
+      "cod_forne": 6
+    },
+    {
+      "cod_fornece_produto": 12,
+      "cod_produ": 12,
+      "cod_forne": 1
+    },
+    {
+      "cod_fornece_produto": 13,
+      "cod_produ": 13,
+      "cod_forne": 1
+    },
+    {
+      "cod_fornece_produto": 14,
+      "cod_produ": 14,
+      "cod_forne": 5
+    },
+    {
+      "cod_fornece_produto": 15,
+      "cod_produ": 15,
+      "cod_forne": 4
+    },
+    {
+      "cod_fornece_produto": 16,
+      "cod_produ": 16,
+      "cod_forne": 4
+    },
+    {
+      "cod_fornece_produto": 17,
+      "cod_produ": 17,
+      "cod_forne": 7
+    },
+    {
+      "cod_fornece_produto": 18,
+      "cod_produ": 18,
+      "cod_forne": 7
+    },
+    {
+      "cod_fornece_produto": 19,
+      "cod_produ": 19,
+      "cod_forne": 4
+    },
+    {
+      "cod_fornece_produto": 20,
+      "cod_produ": 20,
+      "cod_forne": 5
+    },
+    {
+      "cod_fornece_produto": 21,
+      "cod_produ": 21,
+      "cod_forne": 3
+    },
+    {
+      "cod_fornece_produto": 22,
+      "cod_produ": 22,
+      "cod_forne": 3
+    },
+    {
+      "cod_fornece_produto": 23,
+      "cod_produ": 23,
+      "cod_forne": 3
+    },
+    {
+      "cod_fornece_produto": 24,
+      "cod_produ": 24,
+      "cod_forne": 1
+    },
+    {
+      "cod_fornece_produto": 25,
+      "cod_produ": 25,
+      "cod_forne": 5
+    },
+    {
+      "cod_fornece_produto": 26,
+      "cod_produ": 26,
+      "cod_forne": 5
+    },
+    {
+      "cod_fornece_produto": 27,
+      "cod_produ": 27,
+      "cod_forne": 7
+    },
+    {
+      "cod_fornece_produto": 28,
+      "cod_produ": 28,
+      "cod_forne": 5
+    }
+  ],
+  [
+    {
+      "cod_loja": 1,
+      "CNPJ": "77993225000110",
+      "nome": "Loja Fonseca Neves Centro",
+      "tipo": "Online",
+      "categoria": "Roupas",
+      "telefone": "2736519483"
+    },
+    {
+      "cod_loja": 2,
+      "CNPJ": "16832215000109",
+      "nome": "Guedes Avilla Tech Store",
+      "tipo": "Online",
+      "categoria": "Eletrônicos",
+      "telefone": "6321258397"
+    },
+    {
+      "cod_loja": 3,
+      "CNPJ": "76827538000136",
+      "nome": "VP Bijuterias Sul",
+      "tipo": "Online",
+      "categoria": "Bijuterias",
+      "telefone": "1326569339"
+    },
+    {
+      "cod_loja": 4,
+      "CNPJ": "33674419000188",
+      "nome": "Camisetas Premium Norte",
+      "tipo": "Física",
+      "categoria": "Roupas",
+      "telefone": "8528610159"
+    },
+    {
+      "cod_loja": 5,
+      "CNPJ": "90101112000190",
+      "nome": "Pantacourt Style Loja",
+      "tipo": "Física",
+      "categoria": "Roupas",
+      "telefone": "6177889900"
+    },
+    {
+      "cod_loja": 6,
+      "CNPJ": "04436569000155",
+      "nome": "Apple Store Shopping",
+      "tipo": "Física",
+      "categoria": "Eletrônicos",
+      "telefone": "1121234567"
+    },
+    {
+      "cod_loja": 7,
+      "CNPJ": "45862339000135",
+      "nome": "FitWear Loja",
+      "tipo": "Online",
+      "categoria": "Roupas",
+      "telefone": "6199881144"
+    },
+    {
+      "cod_loja": 8,
+      "CNPJ": "12610257000144",
+      "nome": "ZZAB Calçados Loja",
+      "tipo": "Física",
+      "categoria": "Calçados",
+      "telefone": "1130857724"
+    },
+    {
+      "cod_loja": 9,
+      "CNPJ": "48279915000104",
+      "nome": "D&T Brasil Eletrônicos",
+      "tipo": "Física",
+      "categoria": "Eletrônicos",
+      "telefone": "1134567890"
+    }
+  ],
+  [
+    {
+      "cod_fornece_loja": 1,
+      "cod_forne": 1,
+      "cod_loja": 1
+    },
+    {
+      "cod_fornece_loja": 2,
+      "cod_forne": 2,
+      "cod_loja": 2
+    },
+    {
+      "cod_fornece_loja": 3,
+      "cod_forne": 3,
+      "cod_loja": 3
+    },
+    {
+      "cod_fornece_loja": 4,
+      "cod_forne": 4,
+      "cod_loja": 4
+    },
+    {
+      "cod_fornece_loja": 5,
+      "cod_forne": 5,
+      "cod_loja": 5
+    },
+    {
+      "cod_fornece_loja": 6,
+      "cod_forne": 6,
+      "cod_loja": 6
+    },
+    {
+      "cod_fornece_loja": 7,
+      "cod_forne": 7,
+      "cod_loja": 7
+    },
+    {
+      "cod_fornece_loja": 8,
+      "cod_forne": 8,
+      "cod_loja": 8
+    },
+    {
+      "cod_fornece_loja": 9,
+      "cod_forne": 9,
+      "cod_loja": 9
+    }
+  ],
+  [
+    {
+      "cod_pedido": 1,
+      "pagamento": "Cartão de Crédito",
+      "cod_rastreio": "BR978692193WQ",
+      "valor_total": 499.90,
+      "valor_sub": 459.90,
+      "data_pedido": "2025-06-25",
+      "cod_loja": 1,
+      "cod_cliente": 1,
+      "cod_cupom": 2
+    },
+    {
+      "cod_pedido": 2,
+      "pagamento": "Boleto Bancário",
+      "cod_rastreio": "BR126419500BY",
+      "valor_total": 1399.00,
+      "valor_sub": 1349.00,
+      "data_pedido": "2022-01-26",
+      "cod_loja": 2,
+      "cod_cliente": 2,
+      "cod_cupom": null
+    },
+    {
+      "cod_pedido": 3,
+      "pagamento": "Pix",
+      "cod_rastreio": "BR5841889173AM",
+      "valor_total": 219.99,
+      "valor_sub": 199.99,
+      "data_pedido": "2023-12-15",
+      "cod_loja": 3,
+      "cod_cliente": 3,
+      "cod_cupom": 1
+    },
+    {
+      "cod_pedido": 4,
+      "pagamento": "Cartão de Débito",
+      "cod_rastreio": "BR793504095XW",
+      "valor_total": 899.00,
+      "valor_sub": 850.00,
+      "data_pedido": "2024-04-19",
+      "cod_loja": 4,
+      "cod_cliente": 4,
+      "cod_cupom": 2
+    },
+    {
+      "cod_pedido": 5,
+      "pagamento": "Pix",
+      "cod_rastreio": "BR4823697105MG",
+      "valor_total": 249.00,
+      "valor_sub": 230.00,
+      "data_pedido": "2021-10-29",
+      "cod_loja": 5,
+      "cod_cliente": 5,
+      "cod_cupom": 1
+    },
+    {
+      "cod_pedido": 6,
+      "pagamento": "Cartão de Crédito",
+      "cod_rastreio": "BR1277423698RJ",
+      "valor_total": 139.99,
+      "valor_sub": 130.00,
+      "data_pedido": "2020-08-30",
+      "cod_loja": 2,
+      "cod_cliente": 6,
+      "cod_cupom": null
+    },
+    {
+      "cod_pedido": 7,
+      "pagamento": "Boleto Bancário",
+      "cod_rastreio": "BR7158300476RS",
+      "valor_total": 89.90,
+      "valor_sub": 85.00,
+      "data_pedido": "2019-01-13",
+      "cod_loja": 4,
+      "cod_cliente": 7,
+      "cod_cupom": null
+    },
+    {
+      "cod_pedido": 8,
+      "pagamento": "Pix",
+      "cod_rastreio": "BR058252102TK",
+      "valor_total": 3249.00,
+      "valor_sub": 3100.00,
+      "data_pedido": "2024-06-04",
+      "cod_loja": 3,
+      "cod_cliente": 8,
+      "cod_cupom": 1
+    },
+    {
+      "cod_pedido": 9,
+      "pagamento": "Cartão de Débito",
+      "cod_rastreio": "BR1525826354GZ",
+      "valor_total": 64.90,
+      "valor_sub": 60.00,
+      "data_pedido": "2024-01-16",
+      "cod_loja": 6,
+      "cod_cliente": 9,
+      "cod_cupom": 2
+    },
+    {
+      "cod_pedido": 10,
+      "pagamento": "Pix",
+      "cod_rastreio": "BR1325400029UW",
+      "valor_total": 59.90,
+      "valor_sub": 55.00,
+      "data_pedido": "2025-02-25",
+      "cod_loja": 1,
+      "cod_cliente": 10,
+      "cod_cupom": 1
+    },
+    {
+      "cod_pedido": 11,
+      "pagamento": "Cartão de Crédito",
+      "cod_rastreio": "BR0515252506NT",
+      "valor_total": 109.90,
+      "valor_sub": 100.00,
+      "data_pedido": "2019-08-16",
+      "cod_loja": 7,
+      "cod_cliente": 1,
+      "cod_cupom": 2
+    },
+    {
+      "cod_pedido": 12,
+      "pagamento": "Boleto Bancário",
+      "cod_rastreio": "BR1254050029UW",
+      "valor_total": 139.90,
+      "valor_sub": 130.00,
+      "data_pedido": "2023-09-30",
+      "cod_loja": 4,
+      "cod_cliente": 2,
+      "cod_cupom": null
+    },
+    {
+      "cod_pedido": 13,
+      "pagamento": "Pix",
+      "cod_rastreio": "LP1534167690CN",
+      "valor_total": 179.90,
+      "valor_sub": 170.00,
+      "data_pedido": "2025-07-07",
+      "cod_loja": 5,
+      "cod_cliente": 3,
+      "cod_cupom": 1
+    },
+    {
+      "cod_pedido": 14,
+      "pagamento": "Cartão de Débito",
+      "cod_rastreio": "BR2612540029WY",
+      "valor_total": 319.90,
+      "valor_sub": 300.00,
+      "data_pedido": "2025-04-12",
+      "cod_loja": 6,
+      "cod_cliente": 4,
+      "cod_cupom": 2
+    },
+    {
+      "cod_pedido": 15,
+      "pagamento": "Pix",
+      "cod_rastreio": "BR0510366947APE",
+      "valor_total": 149.00,
+      "valor_sub": 140.00,
+      "data_pedido": "2025-04-17",
+      "cod_loja": 8,
+      "cod_cliente": 5,
+      "cod_cupom": 1
+    }
+  ],
+  [
+    {
+      "cod_pagamento": 1,
+      "desc_pagamento": "Parcelado em 3x no Cartão de Crédito",
+      "data_pagamento": "2025-06-25",
+      "cod_pedido": 1
+    },
+    {
+      "cod_pagamento": 2,
+      "desc_pagamento": "À Vista no Boleto Bancário",
+      "data_pagamento": "2022-01-26",
+      "cod_pedido": 2
+    },
+    {
+      "cod_pagamento": 3,
+      "desc_pagamento": "À Vista no Pix",
+      "data_pagamento": "2023-12-15",
+      "cod_pedido": 3
+    },
+    {
+      "cod_pagamento": 4,
+      "desc_pagamento": "À Vista no Cartão de Débito",
+      "data_pagamento": "2024-04-19",
+      "cod_pedido": 4
+    },
+    {
+      "cod_pagamento": 5,
+      "desc_pagamento": "Parcelado no Pix",
+      "data_pagamento": "2021-10-29",
+      "cod_pedido": 5
+    },
+    {
+      "cod_pagamento": 6,
+      "desc_pagamento": "Parcelado em 2x no Cartão de Crédito",
+      "data_pagamento": "2020-08-30",
+      "cod_pedido": 6
+    },
+    {
+      "cod_pagamento": 7,
+      "desc_pagamento": "À Vista no Boleto Bancário",
+      "data_pagamento": "2019-01-13",
+      "cod_pedido": 7
+    },
+    {
+      "cod_pagamento": 8,
+      "desc_pagamento": "À Vista no Pix",
+      "data_pagamento": "2024-06-04",
+      "cod_pedido": 8
+    },
+    {
+      "cod_pagamento": 9,
+      "desc_pagamento": "À Vista no Cartão de Débito",
+      "data_pagamento": "2024-01-16",
+      "cod_pedido": 9
+    },
+    {
+      "cod_pagamento": 10,
+      "desc_pagamento": "À Vista no Pix",
+      "data_pagamento": "2025-02-25",
+      "cod_pedido": 10
+    },
+    {
+      "cod_pagamento": 11,
+      "desc_pagamento": "Parcelado em 3x no Cartão de Crédito",
+      "data_pagamento": "2019-08-16",
+      "cod_pedido": 11
+    },
+    {
+      "cod_pagamento": 12,
+      "desc_pagamento": "Parcelado em 2x com juros no Boleto Bancário",
+      "data_pagamento": "2023-09-30",
+      "cod_pedido": 12
+    },
+    {
+      "cod_pagamento": 13,
+      "desc_pagamento": "À Vista no Pix",
+      "data_pagamento": "2025-07-07",
+      "cod_pedido": 13
+    },
+    {
+      "cod_pagamento": 14,
+      "desc_pagamento": "À Vista no Cartão de Débito",
+      "data_pagamento": "2025-04-12",
+      "cod_pedido": 14
+    },
+    {
+      "cod_pagamento": 15,
+      "desc_pagamento": "À Vista no Pix",
+      "data_pagamento": "2025-04-17",
+      "cod_pedido": 15
+    }
+  ],
+  [
+    {
+      "cod_item_pedido": 1,
+      "valor_produto": 59.90,
+      "quantidade": 2,
+      "cod_pedido": 1,
+      "cod_produ": 1
+    },
+    {
+      "cod_item_pedido": 2,
+      "valor_produto": 219.90,
+      "quantidade": 1,
+      "cod_pedido": 2,
+      "cod_produ": 2
+    },
+    {
+      "cod_item_pedido": 3,
+      "valor_produto": 3249.00,
+      "quantidade": 1,
+      "cod_pedido": 3,
+      "cod_produ": 3
+    },
+    {
+      "cod_item_pedido": 4,
+      "valor_produto": 139.50,
+      "quantidade": 2,
+      "cod_pedido": 4,
+      "cod_produ": 4
+    },
+    {
+      "cod_item_pedido": 5,
+      "valor_produto": 1949.00,
+      "quantidade": 1,
+      "cod_pedido": 5,
+      "cod_produ": 5
+    },
+    {
+      "cod_item_pedido": 6,
+      "valor_produto": 99.90,
+      "quantidade": 1,
+      "cod_pedido": 6,
+      "cod_produ": 6
+    },
+    {
+      "cod_item_pedido": 7,
+      "valor_produto": 899.00,
+      "quantidade": 1,
+      "cod_pedido": 7,
+      "cod_produ": 7
+    },
+    {
+      "cod_item_pedido": 8,
+      "valor_produto": 249.00,
+      "quantidade": 1,
+      "cod_pedido": 8,
+      "cod_produ": 8
+    },
+    {
+      "cod_item_pedido": 9,
+      "valor_produto": 64.90,
+      "quantidade": 2,
+      "cod_pedido": 9,
+      "cod_produ": 9
+    },
+    {
+      "cod_item_pedido": 10,
+      "valor_produto": 319.90,
+      "quantidade": 1,
+      "cod_pedido": 10,
+      "cod_produ": 10
+    },
+    {
+      "cod_item_pedido": 11,
+      "valor_produto": 12599.10,
+      "quantidade": 1,
+      "cod_pedido": 11,
+      "cod_produ": 11
+    },
+    {
+      "cod_item_pedido": 12,
+      "valor_produto": 139.90,
+      "quantidade": 1,
+      "cod_pedido": 12,
+      "cod_produ": 12
+    },
+    {
+      "cod_item_pedido": 13,
+      "valor_produto": 179.90,
+      "quantidade": 1,
+      "cod_pedido": 13,
+      "cod_produ": 13
+    },
+    {
+      "cod_item_pedido": 14,
+      "valor_produto": 89.90,
+      "quantidade": 2,
+      "cod_pedido": 14,
+      "cod_produ": 14
+    },
+    {
+      "cod_item_pedido": 15,
+      "valor_produto": 109.00,
+      "quantidade": 1,
+      "cod_pedido": 15,
+      "cod_produ": 15
+    }
+  ]
+]

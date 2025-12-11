@@ -1,0 +1,822 @@
+html,
+body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    background-color: white;
+    font-family: sans-serif, Arial, Helvetica, sans-serif;
+}
+
+i:hover {
+    cursor: pointer;
+}
+
+#nav {
+    width: 100%;
+    padding: 0;
+}
+
+#sup {
+    padding: 0.8%;
+    display: flex;
+    align-items: center;
+}
+
+#sup img {
+    height: 55px;
+    width: 200px;
+    margin-right: 13%;
+    margin-left: 15px;
+}
+#sup #logoHomeLink{
+    margin-right: 13%;
+    margin-left: 15px;
+}
+#search {
+    height: 95%;
+    width: 40%;
+    margin: 0 20px;
+    background-color: lightgray;
+    border-radius: 25px;
+    position: relative;
+}
+
+#search .barra {
+    padding: 2%;
+    width: 85%;
+    display: block;
+    float: right;
+    background-color: transparent;
+    border: none;
+    outline: none;
+}
+
+#search #lupa {
+    padding: 2%;
+    width: 5%;
+    display: block;
+    float: left;
+}
+#suggestions {
+    position: absolute;
+    top: calc(100% + 4px); /* aparece logo abaixo da barra completa */
+    left: 0;
+    width: 100%;           /* agora acompanha toda a barra */
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    max-height: 280px;
+    overflow-y: auto;
+    display: none;
+    z-index: 9999;
+}
+
+.suggestion-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    cursor: pointer;
+    border-bottom: 1px solid #f0f0f0;
+    transition: background 0.2s;
+}
+
+.suggestion-item:hover {
+    background: #f7f7f7;
+}
+
+.suggestion-img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.suggestion-name {
+    font-size: 14px;
+    color: #333;
+    font-weight: 600;
+}
+
+.suggestion-price {
+    font-size: 13px;
+    color: #e63e1f;
+    font-weight: bold;
+}
+
+#logo {
+    height: 40px;
+    width: auto;
+    order: 1;
+    max-width: 150px;
+    object-fit: contain;
+    margin-left: 200px;
+}
+
+#inf {
+    background-color: lightgray;
+    margin: 0;
+    padding: 0.5%;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#inf ul {
+    list-style: none;
+    padding: 0;
+}
+
+#inf li {
+    display: inline-block;
+    padding: 0 15px;
+}
+
+a {
+    text-decoration: none;
+    color: black;
+}
+
+#carrosel {
+    width: 100%;
+    height: 300px;
+    justify-content: space-between;
+    justify-items: center;
+    align-items: center;
+}
+
+#carrosel p img {
+    display: flex;
+}
+
+h2 {
+    font-size: 1.8rem;
+    color: #333;
+    text-align: center;
+    margin-bottom: 25px;
+    position: relative;
+    align-self: center;
+}
+
+#categriasv {
+    justify-content: center;
+    align-items: center;
+}
+
+.category-grid {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 90%;
+    padding: 10px;
+    margin: 5%;
+}
+
+.category-item {
+    background-color: #dadada;
+    border-radius: 12px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    width: 160px;
+}
+
+.category-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.category-item img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    border: 1px solid #eee;
+}
+
+.category-item span {
+    font-size: 0.95rem;
+    font-weight: bold;
+    color: #555;
+}
+
+#imperdiveis {
+    width: 100%;
+    justify-content: center;
+    display: flex;
+}
+
+#imperdiveisv {
+    justify-content: center;
+    align-items: center;
+}
+
+#imperdiveis-grid {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 90%;
+    padding: 10px;
+    margin: 5%;
+}
+
+#destaquesv {
+    justify-content: center;
+    align-items: center;
+}
+
+#destaques-grid {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 90%;
+    padding: 10px;
+    margin: 5%;
+}
+
+#destaques {
+    width: 100%;
+    justify-content: center;
+    display: flex;
+}
+
+#categorias {
+    width: 100%;
+    justify-content: center;
+    display: flex;
+}
+
+.nomes {
+    margin: 15px;
+    border-bottom: 3.5px solid #e63e1f;
+    width: 30%;
+    text-align: center;
+    align-items: center;
+}
+
+.produto-card {
+    width: 170px;
+    background: #f2f2f2;
+    border-radius: 15px;
+    padding: 10px;
+    text-align: center;
+    box-shadow: 0 0 6px rgba(0, 0, 0, 0.15);
+    font-family: Arial, sans-serif;
+}
+
+.produto-img {
+    width: 100px;
+    height: auto;
+}
+
+.produto-nome {
+    font-size: 14px;
+    margin: 8px 0;
+}
+
+.precos {
+    margin-top: 5px;
+}
+
+.preco-atual {
+    color: #000;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+.preco-antigo {
+    font-size: 12px;
+    color: #c00;
+    text-decoration: line-through;
+    margin-left: 5px;
+}
+
+.desconto {
+    display: block;
+    color: #ff6600;
+    font-size: 12px;
+    margin-top: 2px;
+    font-weight: bold;
+}
+
+.detalhes {
+    display: block;
+    margin-top: 8px;
+    font-size: 13px;
+    color: #0055ff;
+    text-decoration: none;
+}
+
+.btn-carrinho {
+    width: 90%;
+    margin-top: 10px;
+    background: orange;
+    border: none;
+    padding: 8px 0;
+    color: white;
+    font-size: 18px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.btn-carrinho i {
+    font-size: 16px;
+}
+
+#menu {
+    margin: 0;
+    font-size: 18px;
+    cursor: pointer;
+    margin-right: 5px;
+}
+
+/* MENU LATERAL */
+#sideMenu {
+    position: fixed;
+    left: -300px;
+    top: 0;
+    width: 300px;
+    height: 100%;
+    background: #3f4851;
+    color: #fff;
+    padding: 20px;
+    box-sizing: border-box;
+    transition: 0.3s ease;
+    z-index: 200;
+    overflow-y: auto;
+}
+
+/* PERFIL */
+.perfil {
+    display: flex;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.perfil {
+    display: flex;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.perfil .foto {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    margin-right: 10px;
+}
+
+.perfil h3 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.cargo {
+    font-size: 13px;
+    opacity: 0.8;
+}
+
+/* SEÇÕES */
+.secao {
+    margin-bottom: 25px;
+}
+
+.titulo {
+    font-size: 14px;
+    text-transform: uppercase;
+    opacity: 0.8;
+    margin-bottom: 5px;
+}
+
+.desc {
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+.item {
+    background: rgba(255, 255, 255, 0.08);
+    padding: 10px;
+    border-radius: 8px;
+    margin-top: 8px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.item:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* OVERLAY (bloqueia interação) */
+#overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: none;
+    z-index: 150;
+}
+
+.footer {
+    background: #264653;
+    color: #ffffff;
+    margin-top: auto;
+    border-top: 1px solid #ddd;
+    padding: 30px 0 10px;
+    font-size: 15px;
+    width: 100%;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    padding: 0 20px;
+}
+
+.footer-col {
+    margin-bottom: 20px;
+    min-width: 200px;
+}
+
+.footer-col h3 {
+    margin: 0 0 10px;
+    font-size: 20px;
+}
+
+.footer-col h4 {
+    margin-bottom: 10px;
+    font-size: 17px;
+    color: #ffdd95;
+}
+
+.footer-col a {
+    display: block;
+    color: #ffffff;
+    text-decoration: none;
+    margin: 5px 0;
+    transition: 0.2s;
+}
+
+.footer-col a:hover {
+    color: #ffdd95;
+    margin-left: 3px;
+}
+
+/* Social icons */
+.footer-col .social a {
+    font-size: 22px;
+    margin-right: 10px;
+    color: #ffffff;
+    transition: 0.2s;
+}
+
+.footer-col .social a:hover {
+    color: #ffdd95;
+}
+
+/* Base inferior */
+.footer-base {
+    text-align: center;
+    padding: 10px;
+    margin-top: 10px;
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+/* Responsivo */
+@media (max-width: 600px) {
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+}
+
+.carousel-container {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
+
+/* linha de cards, sem quebra */
+.carousel-track {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-behavior: smooth;
+    padding: 20px 5%;
+    white-space: nowrap;
+}
+
+/* barra discreta */
+.carousel-track::-webkit-scrollbar {
+    height: 6px;
+}
+
+.carousel-track::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 10px;
+}
+
+/* ===== CARDS ===== */
+
+.produto-card {
+    flex: 0 0 auto;
+    width: 170px;
+    height: 290px;
+    background: #f2f2f2;
+    border-radius: 15px;
+    padding: 12px;
+    text-align: center;
+    box-shadow: 0 0 6px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* imagem */
+.produto-img {
+    width: 105px;
+    height: 105px;
+    object-fit: contain;
+    margin: 0 auto;
+}
+
+/* nome cresce sem quebrar layout, mas ocupa espaço definido */
+.produto-nome {
+    font-size: 14px;
+    margin: 8px 0;
+    white-space: normal;
+    min-height: 42px;
+}
+
+/* preços também alinhados */
+.precos {
+    margin: 8px 0;
+    white-space: normal;
+    min-height: 40px;
+}
+
+/* botão sempre centralizado embaixo */
+.btn-carrinho {
+    width: 90%;
+    margin-top: 10px;
+    background: orange;
+    border: none;
+    padding: 8px 0;
+    color: white;
+    font-size: 18px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-carrinho i {
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+/* ===== SETAS ===== */
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 10px 12px;
+    font-size: 18px;
+    cursor: pointer;
+    color: #333;
+    transition: 0.2s;
+    border: none;
+    background: none;
+}
+
+.carousel-btn:hover {
+    background: #e6e6e6;
+}
+
+.carousel-prev {
+    left: 15px;
+}
+
+.carousel-next {
+    right: 15px;
+}
+
+/* ===== EDITOR DE PERFIL ===== */
+#perfilEditor {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 420px;
+    padding: 25px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    z-index: 9999;
+    font-family: Arial, sans-serif;
+}
+
+#perfilEditor h2 {
+    margin: 0 0 20px 0;
+    font-size: 24px;
+    color: #264653;
+    text-align: center;
+    border-bottom: 3px solid #e63e1f;
+    padding-bottom: 10px;
+}
+
+#perfilEditor label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #333;
+    font-size: 14px;
+}
+
+#perfilEditor input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease;
+}
+
+#perfilEditor input:focus {
+    outline: none;
+    border-color: #e63e1f;
+}
+
+#perfilEditor button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#perfilEditor button:first-of-type {
+    background: #e63e1f;
+    color: white;
+    margin-right: 4%;
+}
+
+#perfilEditor button:first-of-type:hover {
+    background: #c73419;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(230, 62, 31, 0.3);
+}
+
+#perfilEditor button:last-of-type {
+    background: #6c757d;
+    color: white;
+}
+
+#perfilEditor button:last-of-type:hover {
+    background: #5a6268;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(108, 117, 125, 0.3);
+}
+
+@media (max-width: 480px) {
+    #perfilEditor {
+        width: 95%;
+        padding: 20px;
+    }
+    
+    #perfilEditor button {
+        width: 100%;
+        margin-right: 0 !important;
+    }
+    
+    #perfilEditor button:first-of-type {
+        margin-bottom: 10px;
+    }
+}
+#sideMenu .perfil .foto,
+aside#sideMenu .perfil .foto {
+  width: 60px !important;
+  height: 60px !important;
+  min-width: 60px !important;
+  min-height: 60px !important;
+  border-radius: 50% !important;
+  background: #d9d9d9 !important;
+  display: inline-flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+  border: 2px solid rgba(255,255,255,0.08); /* opcional */
+  box-shadow: 0 2px 6px rgba(0,0,0,0.12);    /* opcional */
+}
+
+/* Garante que qualquer imagem ou SVG ocupe corretamente o espaço sem deformar */
+#sideMenu .perfil .foto img,
+#sideMenu .perfil .foto svg {
+  width: 70% !important;    /* escala interna — ajuste entre 60% e 80% se quiser maior/menor */
+  height: 70% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: cover !important; /* para imagens rasterizadas */
+  display: block !important;
+}
+
+/* Caso por acaso o avatar esteja sendo gerado como background-image */
+#sideMenu .perfil .foto[style] {
+  background-size: cover !important;
+  background-position: center !important;
+}
+
+/* Depuração visual (remova quando funcionar): */
+#sideMenu .perfil { outline: none; }
+.carousel {
+    width: 100%;
+    height: 300px;
+    overflow: hidden;
+    position: relative;
+    background: linear-gradient(90deg, #fa6813, #e63e1f, #fa6813);
+    background-repeat: no-repeat;
+}
+
+.carousel-track {
+    display: flex;
+    width: 300%;
+    height: 100%;
+    transition: transform 0.6s ease;
+}
+
+.carousel-slide {
+    width: 100%;
+    height: 100%;
+    flex-shrink: 0;
+    background: linear-gradient(90deg, #fa6813, #e63e1f, #fa6813);
+}
+
+/* Botões */
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #333;
+    font-size: 32px;
+    cursor: pointer;
+    z-index: 10;
+    padding: 0 10px;
+}
+
+.carousel-btn:hover {
+    opacity: 0.7;
+}
+
+.carousel-btn.prev {
+    left: 20px;
+}
+
+.carousel-btn.next {
+    right: 20px;
+}
+
+/* Indicadores */
+.carousel-indicators {
+    position: absolute;
+    bottom: 15px;
+    width: 100%;
+    text-align: center;
+}
+
+.carousel-indicators .dot {
+    height: 10px;
+    width: 10px;
+    margin: 0 4px;
+    background-color: #ffffff88;
+    border-radius: 50%;
+    display: inline-block;
+    transition: 0.3s;
+}
+
+.carousel-indicators .active {
+    background-color: white;
+}

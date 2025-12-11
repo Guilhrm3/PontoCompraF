@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Ponto.com.pra - Cadastro</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, "Helvetica Neue", Helvetica, sans-serif
+        }
+
+        body {
+            background: #f8f8f8;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: #fff;
+            padding: 15px 30px;
+            display: flex;
+            align-items: center;
+            border-bottom: 2px solid #eee;
+        }
+
+        header h1 {
+            color: #e63e1f;
+            font-size: 22px
+        }
+
+        header img {
+            height: 55px;
+            width: 200px;
+            margin-right: 3px;
+        }
+
+        .main-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            background: radial-gradient(#e03b18, #e13b19, #df3915, #fb901d);
+            color: white;
+            padding: 40px 5%;
+            gap: 40px;
+        }
+
+        .cadastro-box {
+            background: #fff;
+            color: #111;
+            border-radius: 18px;
+            padding: 28px;
+            width: 500px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+            position: relative;
+        }
+
+        .cadastro-box h2 {
+            color: #e63e1f;
+            text-align: center;
+            margin-bottom: 8px
+        }
+
+        .progresso {
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .etapa {
+            display: none;
+        }
+
+        .etapa.ativa {
+            display: block;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #333;
+            font-size: 13px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="date"],
+        select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            margin-bottom: 14px;
+            background: #fff;
+            color: #222;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="password"]:focus,
+        input[type="date"]:focus,
+        select:focus {
+            border-color: #e63e1f;
+            outline: none;
+        }
+
+        .senha-wrapper input {
+            padding-right: 80px;
+        }
+
+        .senha-wrapper {
+            position: relative;
+            margin-bottom: 14px;
+        }
+
+        .mostrar-senha {
+            position: absolute;
+            right: 10px;
+            top: 35%;
+            transform: translateY(-50%);
+            background: transparent;
+            border: none;
+            color: #e63e1f;
+            font-weight: 700;
+            cursor: pointer;
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 13px;
+        }
+
+        .mostrar-senha:active {
+            transform: translateY(-50%) scale(0.98)
+        }
+
+        .endereco-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        #cep {
+            grid-column: span 2
+        }
+
+        #rua {
+            grid-column: span 2
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: #e63e1f;
+            color: #fff;
+            border: none;
+            padding: 12px;
+            font-weight: 800;
+            font-size: 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 6px;
+        }
+
+        .btn-submit:hover {
+            background: #c8381c
+        }
+
+        .btn-voltar {
+            width: 100%;
+            background: #666;
+            color: #fff;
+            border: none;
+            padding: 10px;
+            font-weight: 700;
+            font-size: 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .btn-voltar:hover {
+            background: #555
+        }
+
+        .promo img {
+            width: 440px;
+            filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.2));
+        }
+
+        footer {
+            background: #264653;
+            /* mesma cor do seu rodapé atual */
+            color: #ffffff;
+            margin-top: auto;
+            border-top: 1px solid #ddd;
+            padding: 30px 0 10px;
+            font-size: 15px;
+            width: 100%;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            padding: 0 20px;
+        }
+
+        .footer-col {
+            margin-bottom: 20px;
+            min-width: 200px;
+        }
+
+        .footer-col h3 {
+            margin: 0 0 10px;
+            font-size: 20px;
+        }
+
+        .footer-col h4 {
+            margin-bottom: 10px;
+            font-size: 17px;
+            color: #ffdd95;
+            /* amarelo suave que combina com o laranja do botão */
+        }
+
+        .footer-col a {
+            display: block;
+            color: #ffffff;
+            text-decoration: none;
+            margin: 5px 0;
+            transition: 0.2s;
+        }
+
+        .footer-col a:hover {
+            color: #ffdd95;
+            margin-left: 3px;
+        }
+
+        /* Social icons */
+        .footer-col .social a {
+            font-size: 22px;
+            margin-right: 10px;
+            color: #ffffff;
+            transition: 0.2s;
+        }
+
+        .footer-col .social a:hover {
+            color: #ffdd95;
+        }
+
+        /* Base inferior */
+        .footer-base {
+            text-align: center;
+            padding: 10px;
+            margin-top: 10px;
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        /* Responsivo */
+        @media (max-width: 600px) {
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <img src="img/logo1.png" alt="Logo" style="justify-content: left;">
+    </header>
+
+    <section class="main-container">
+
+        <div class="cadastro-box">
+            <h2>Crie sua conta</h2>
+            <div class="progresso" id="progresso">Etapa 1 de 2 - Dados Pessoais</div>
+
+            <!-- ETAPA 1: Dados Pessoais -->
+            <div class="etapa ativa" id="etapa1">
+                <label for="nome">Nome completo</label>
+                <input id="nome" type="text" placeholder="Digite seu nome">
+
+                <label for="email">Email</label>
+                <input id="email" type="email" placeholder="seu@exemplo.com">
+
+                <label for="cpf">CPF</label>
+                <input id="cpf" type="text" maxlength="14" placeholder="000.000.000-00">
+
+                <label for="sexo">Sexo</label>
+                <select id="sexo">
+                    <option value="">Selecione</option>
+                    <option>Masculino</option>
+                    <option>Feminino</option>
+                    <option>Outro</option>
+                    <option>Prefiro não informar</option>
+                </select>
+
+                <label for="nascimento">Data de nascimento</label>
+                <input id="nascimento" type="date">
+
+                <button class="btn-submit" type="button" onclick="proximaEtapa()">Continuar</button>
+            </div>
+
+            <!-- ETAPA 2: Endereço e Senha -->
+            <div class="etapa" id="etapa2">
+                <label for="cep">CEP</label>
+                <input id="cep" type="text" maxlength="9" placeholder="00000-000" oninput="mascaraCEP(this)"
+                    onblur="buscarEnderecoViaCEP()">
+
+                <label for="rua">Rua</label>
+                <input id="rua" type="text" placeholder="Logradouro">
+
+                <div class="endereco-grid">
+                    <div>
+                        <label for="bairro">Bairro</label>
+                        <input id="bairro" type="text" placeholder="Bairro">
+                    </div>
+
+                    <div>
+                        <label for="cidade">Cidade</label>
+                        <input id="cidade" type="text" placeholder="Cidade">
+                    </div>
+
+                    <div>
+                        <label for="estado">Estado (UF)</label>
+                        <input id="estado" type="text" placeholder="UF">
+                    </div>
+
+                    <div>
+                        <label for="numero">Número</label>
+                        <input id="numero" type="text" placeholder="Ex: 120">
+                    </div>
+                </div>
+
+                <label for="senha">Senha</label>
+                <div class="senha-wrapper">
+                    <input id="senha" type="password" placeholder="Digite sua senha">
+                    <button id="toggleSenha" class="mostrar-senha" type="button"
+                        onclick="toggleSenha()">Mostrar</button>
+                </div>
+
+                <button class="btn-submit" type="button" onclick="finalizarCadastro()">Fazer Cadastro</button>
+                <button class="btn-voltar" type="button" onclick="voltarEtapa()">Voltar</button>
+            </div>
+        </div>
+
+        <div class="promo">
+            <img src="img/logo login2.png" alt="Promo">
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+
+            <div class="footer-col">
+                <h3>PontoComPra</h3>
+                <p>A melhor experiência de compras online.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Institucional</h4>
+                <a href="#">Sobre nós</a>
+                <a href="#">Políticas de privacidade</a>
+                <a href="#">Termos de uso</a>
+            </div>
+
+            <div class="footer-col">
+                <h4>Suporte</h4>
+                <a href="#">Central de ajuda</a>
+                <a href="#">Pedidos</a>
+                <a href="#">Trocas & devoluções</a>
+                <a href="#">Fale conosco</a>
+            </div>
+
+            <div class="footer-col">
+                <h4>Redes Sociais</h4>
+                <div class="social">
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="footer-base">
+            © 2025 PontoComPra — Todos os Direitos Reservados.
+        </div>
+    </footer>
+
+    <script>
+        // Máscara CPF
+        document.getElementById('cpf').addEventListener('input', function () {
+            let v = this.value.replace(/\D/g, '');
+            v = v.replace(/(\d{3})(\d)/, '$1.$2');
+            v = v.replace(/(\d{3})(\d)/, '$1.$2');
+            v = v.replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+            this.value = v;
+        });
+
+        // Máscara CEP
+        function mascaraCEP(el) {
+            let v = el.value.replace(/\D/g, '');
+            v = v.replace(/(\d{5})(\d)/, '$1-$2');
+            el.value = v;
+        }
+
+        // Buscar endereço
+        async function buscarEnderecoViaCEP() {
+            const cep = document.getElementById('cep').value.replace(/\D/g, '');
+            if (cep.length !== 8) return;
+            try {
+                const res = await fetch(`https://viacep.com.br/ws/${cep}/json/`);
+                const data = await res.json();
+                if (!data.erro) {
+                    document.getElementById('rua').value = data.logradouro || '';
+                    document.getElementById('bairro').value = data.bairro || '';
+                    document.getElementById('cidade').value = data.localidade || '';
+                    document.getElementById('estado').value = data.uf || '';
+                } else {
+                    alert('CEP não encontrado');
+                }
+            } catch (e) {
+                console.error(e);
+                alert('Erro ao buscar CEP');
+            }
+        }
+
+        // Mostrar/Ocultar senha
+        function toggleSenha() {
+            const input = document.getElementById('senha');
+            const btn = document.getElementById('toggleSenha');
+            if (input.type === 'password') {
+                input.type = 'text';
+                btn.textContent = 'Ocultar';
+            } else {
+                input.type = 'password';
+                btn.textContent = 'Mostrar';
+            }
+            input.focus();
+        }
+
+        // Próxima etapa
+        function proximaEtapa() {
+            const campos = ['nome', 'email', 'cpf', 'sexo', 'nascimento'];
+            for (let id of campos) {
+                const el = document.getElementById(id);
+                if (!el.value || el.value.trim() === '') {
+                    alert('Preencha todos os campos antes de continuar.');
+                    el.focus();
+                    return;
+                }
+            }
+
+            // Validar email
+            const email = document.getElementById('email').value;
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!re.test(email)) {
+                alert('Digite um e-mail válido.');
+                document.getElementById('email').focus();
+                return;
+            }
+
+            document.getElementById('etapa1').classList.remove('ativa');
+            document.getElementById('etapa2').classList.add('ativa');
+            document.getElementById('progresso').textContent = 'Etapa 2 de 2 - Endereço e Senha';
+        }
+
+        // Voltar etapa
+        function voltarEtapa() {
+            document.getElementById('etapa2').classList.remove('ativa');
+            document.getElementById('etapa1').classList.add('ativa');
+            document.getElementById('progresso').textContent = 'Etapa 1 de 2 - Dados Pessoais';
+        }
+
+        // Finalizar cadastro
+        async function finalizarCadastro() {
+            const campos = ['cep', 'rua', 'bairro', 'cidade', 'estado', 'numero', 'senha'];
+            for (let id of campos) {
+                const el = document.getElementById(id);
+                if (!el.value || el.value.trim() === '') {
+                    alert('Preencha todos os campos antes de finalizar.');
+                    el.focus();
+                    return;
+                }
+            }
+
+            const email = document.getElementById('email').value.trim();
+            const cpf = document.getElementById('cpf').value.replace(/\D/g, '');
+
+            // 🔥 Verificar se já existe email ou CPF
+            if (await verificarDuplicidade(email, cpf)) {
+                alert("Erro: Já existe uma conta com este email ou CPF.");
+                return;
+            }
+
+            salvarCadastroLocal();
+
+            alert('Cadastro realizado com sucesso! ✅');
+            window.location.replace('index.html');
+        }
+        async function carregarClientesJSON() {
+            const res = await fetch("PontoComPra.json");
+            const data = await res.json();
+            return data[2]; // índice dos clientes
+        }
+
+        async function verificarDuplicidade(email, cpf) {
+            const clientesJSON = await carregarClientesJSON();
+            const clientesLS = JSON.parse(localStorage.getItem("clientesCadastrados")) || [];
+
+            const todos = [
+                ...clientesJSON,
+                ...clientesLS.map(c => ({
+                    email: c.email,
+                    CPF: c.cpf
+                }))
+            ];
+
+            return todos.some(c =>
+                c.email === email ||
+                c.CPF === cpf
+            );
+        }
+        function salvarCadastroLocal() {
+            const novoCliente = {
+                nome: document.getElementById('nome').value,
+                email: document.getElementById('email').value,
+                cpf: document.getElementById('cpf').value.replace(/\D/g, ''),
+                senha: document.getElementById('senha').value,
+                endereco:
+                    `${document.getElementById('rua').value}, ` +
+                    `${document.getElementById('numero').value}, ` +
+                    `${document.getElementById('cidade').value}, ` +
+                    `${document.getElementById('estado').value}`,
+                cod_perfil: 6 // perfil cliente
+            };
+
+            // Lista já existente no localStorage
+            let clientesLS = JSON.parse(localStorage.getItem("clientesCadastrados")) || [];
+
+            clientesLS.push(novoCliente);
+
+            localStorage.setItem("clientesCadastrados", JSON.stringify(clientesLS));
+        }
+    </script>
+</body>
+
+</html>
